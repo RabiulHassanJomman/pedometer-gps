@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Pedometer</string>
+    <string name="goal">Цель</string>
+    <string name="step_size">Размер шага</string>
+    <string name="about">О программе</string>
+    <string name="account">Учётная запись</string>
+    <plurals name="goal_summary">
+        <item quantity="one">Текущая цель: %,d шаг</item>
+        <item quantity="few">Текущая цель: %,d шага</item>
+        <item quantity="many">Текущая цель: %,d шагов</item>
+        <item quantity="other">Текущая цель: %,d шагов</item>
+    </plurals>
+    <string name="step_size_summary">Текущий размер шага: %1$.2f %2$s</string>
+    <string name="sign_in">Войдите с помощью учётной записи Google для использования Достижений и таблицы лидеров</string>
+    <string name="signed_in">Вход выполнен как %s</string>
+    <string name="export_summary">Сохранить ваши данные в .csv файле</string>
+    <string name="export_title">Экспорт/Резервное копирование</string>
+    <string name="import_summary">Импорт сохранённых данных</string>
+    <string name="import_title">Импорт/Восстановление</string>
+    <string name="set_goal">Установить цель</string>
+    <string name="set_step_size">Указать размер шага</string>
+    <string name="file_cant_read">Ошибка: %s не может быть прочитан</string>
+    <string name="error_file">Ошибка доступа к файлу: %s</string>
+    <string name="data_saved">Данные сохранены в %s</string>
+    <plurals name="entries_imported">
+        <item quantity="one">%d запись импортирована</item>
+        <item quantity="few">%d записи импортированы</item>
+        <item quantity="many">%d записей импортировано</item>
+        <item quantity="other">%d записей импортировано</item>
+    </plurals>
+    <plurals name="entries_ignored">
+        <item quantity="one">%d запись была проигнорирована, т.к. она не содержит корректных данных</item>
+        <item quantity="few">%d записи были проигнорированы, т.к. они не содержат корректных данных</item>
+        <item quantity="many">%d записей было проигнорировано, т.к. они не содержат корректных данных</item>
+        <item quantity="other">%d записей было проигнорировано, т.к. они не содержат корректных данных</item>
+    </plurals>
+    <string name="sign_in_necessary">Необходимо выполнить вход</string>
+    <string name="please_sign_in_with_your_google_account">Войдите с помощью учётной записи Google для использования данной функции.</string>
+    <string name="steps">шагов</string>
+    <string name="text_color">Цвет текста:</string>
+    <string name="background_color">Цвет фона:</string>
+    <string name="settings">Настройки</string>
+    <string name="achievements">Достижения</string>
+    <string name="leaderboard">Лидеры</string>
+    <string name="faq">FAQ</string>
+    <string name="goal_reached_notification">Цель достигнута! %s шагов и их число растёт</string>
+    <string name="notification_text">%s шагов до цели</string>
+    <string name="total">Всего</string>
+    <string name="notification_title">Pedometer считает шаги</string>
+    <string name="your_progress_will_be_shown_here_soon">Ваш прогресс будет показан здесь в ближайшее время</string>
+    <string name="average">Среднее</string>
+    <string name="record">Рекорд</string>
+    <string name="total_last_7_days">Всего за 7 дней</string>
+    <string name="average_last_7_days">В среднем за 7 дней</string>
+    <string name="total_this_month">Всего за месяц</string>
+    <string name="average_this_month">В среднем за месяц</string>
+    <string name="about_text_links">Это приложение создано Thomas Hoffmann (<a href="https://www.j4velin.de">www.j4velin.de</a>).\n\nPedometer — приложение с открытым исходным кодом! Исходный код и полный список участников можно получить на <a href="https://github.com/j4velin/Pedometer">GitHub</a>.\n\n</string>
+    <string name="about_app_version">Версия: %s</string>
+    <string name="since">Начиная с %s</string>
+    <string name="start">Начать</string>
+    <string name="stop">Остановить</string>
+    <string name="close">закрыть</string>
+    <string name="no_split_active">Выделенный счётчик неактивен. Нажмите начать для учёта шагов с этого момента</string>
+    <string name="split_count">Разделить</string>
+    <string name="no_sensor">Датчик не найден</string>
+    <string name="no_sensor_explain">Данному приложению требуется аппаратный датчик шагов, которого нет в вашем устройстве. Это приложение не будет работать на вашем устройстве.</string>
+
+    <plurals name="entries_overwritten">
+        <item quantity="one">%d запись была перезаписана импортированными данными</item>
+        <item quantity="few">%d записи были перезаписаны импортированными данными</item>
+        <item quantity="many">%d записей было перезаписано импортированными данными</item>
+        <item quantity="other">%d записей было перезаписано импортированными данными</item>
+    </plurals>
+    <string name="notification_settings">Настройки уведомлений</string>
+    <string name="permission_activity_recognition">Без разрешения «Физическая активность» шаги не могут быть посчитаны</string>
+    <string name="hue">Оттенок</string>
+    <string name="saturation">Насыщенность</string>
+    <string name="brightness">Яркость</string>
+    <string name="opacity">Непрозрачность</string>
+</resources>

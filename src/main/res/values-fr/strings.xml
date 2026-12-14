@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+
+    <string name="app_name">Podomètre</string>
+    <string name="goal">Objectif</string>
+    <string name="step_size">Unité de pas</string>
+    <string name="about">A propos</string>
+    <string name="account">Compte</string>
+    <plurals name="goal_summary">
+        <item quantity="one">Objectif en cours: %,d pas</item>
+        <item quantity="many">Objectif en cours: %,d pas</item>
+        <item quantity="other">Objectif en cours: %,d pas</item>
+    </plurals>
+    <string name="step_size_summary">Unité de pas actuelle: %1$.2f %2$s</string>
+    <string name="sign_in">Enregistrez-vous avec votre compte Google pour consulter les objectifs atteints et les classements</string>
+    <string name="signed_in">Enregistrez-vous en tant que %s</string>
+    <string name="export_summary">Sauvegardez vos données dans un fichier .csv</string>
+    <string name="export_title">Exporter/Sauvegarder</string>
+    <string name="import_summary">Importer les données sauvegardées</string>
+    <string name="import_title">Importer/Restaurer</string>
+    <string name="set_goal">Fixer objectif</string>
+    <string name="set_step_size">Fixer l\'unité de pas</string>
+    <string name="file_cant_read">Erreur: %s ne peut pas être lu</string>
+    <string name="error_file">Impossible de lire le fichier: %s</string>
+    <string name="data_saved">Données sauvegardées dans %s</string>
+    <plurals name="entries_imported">
+        <item quantity="one">%d entrée importée</item>
+        <item quantity="many">%d entrées importées</item>
+        <item quantity="other">%d entrées importées</item>
+    </plurals>
+    <plurals name="entries_ignored">
+        <item quantity="one">%d entrée est ignorée pour cause de données invalides</item>
+        <item quantity="many">%d entrées sont ignorées pour cause de données invalides</item>
+        <item quantity="other">%d entrées sont ignorées pour cause de données invalides</item>
+    </plurals>
+    <string name="sign_in_necessary">Enregistrement nécessaire</string>
+    <string name="please_sign_in_with_your_google_account">Merci de vous enregistrer avec votre compte Google pour utiliser cette fonctionnalité.</string>
+    <string name="steps">pas</string>
+    <string name="text_color">Couleur de texte:</string>
+    <string name="background_color">Couleur de fond:</string>
+    <string name="settings">Paramètres</string>
+    <string name="achievements">Objectifs atteints</string>
+    <string name="leaderboard">Classement</string>
+    <string name="faq">FAQ</string>
+    <string name="goal_reached_notification">Objectif atteint! %s pas enregistrés</string>
+    <string name="notification_text">%s pas à faire</string>
+    <string name="total">Total</string>
+    <string name="notification_title">Podomètre compte</string>
+    <string name="your_progress_will_be_shown_here_soon">Votre progression apparaîtra bientôt ici</string>
+    <string name="average">Moyenne</string>
+    <string name="record">Record</string>
+    <string name="total_last_7_days">Total des 7 derniers jours</string>
+    <string name="average_last_7_days">Moyenne des 7 derniers jours</string>
+    <string name="total_this_month">Total mensuel</string>
+    <string name="average_this_month">Moyenne mensuelle</string>
+    <string name="about_text_links">Cette application a été créée par Thomas Hoffmann (<a href="https://www.j4velin.de">www.j4velin.de</a>).\n\nPodomètre est open source ! Récupérez le code et la liste complète des contributeurs sur <a href="https://github.com/j4velin/Pedometer">GitHub</a>.\n\n</string>
+    <string name="about_app_version">Version: %s</string>
+    <string name="since">Depuis %s</string>
+    <string name="start">Départ</string>
+    <string name="stop">Stop</string>
+    <string name="close">fermeture</string>
+    <string name="no_split_active">Compteur non actif. Cliquez pour activer le comptage de pas</string>
+    <string name="split_count">Activer le comptage</string>
+    <plurals name="entries_overwritten">
+        <item quantity="one">%d entrée a été remplacée par les données importées</item>
+        <item quantity="many">%d entrées ont été remplacées par les données importées</item>
+        <item quantity="other">%d entrées ont été remplacées par les données importées</item>
+    </plurals>
+    <string name="no_sensor">Capteur introuvable</string>
+    <string name="no_sensor_explain">Cette application nécessite un capteur de pas matériel dédié, dont votre appareil est dépourvu. Elle ne fonctionnera pas sur votre appareil.</string>
+    <string name="notification_settings">Paramètres de notification</string>
+    <string name="permission_activity_recognition">Les pas ne peuvent pas être comptés sans l\'autorisation « Activité physique »</string>
+    <string name="hue">Teinte</string>
+    <string name="saturation">Saturation</string>
+    <string name="brightness">Luminosité</string>
+    <string name="opacity">Opacité</string>
+</resources>

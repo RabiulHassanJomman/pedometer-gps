@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+
+    <string name="app_name">Pedometer</string>
+    <string name="goal">Cél</string>
+    <string name="step_size">Lépés méret</string>
+    <string name="about">Névjegy</string>
+    <string name="account">Fiók</string>
+    <plurals name="goal_summary">
+        <item quantity="one">Jelenlegi cél: %,d lépés</item>
+        <item quantity="other">Jelenlegi cél: %,d lépés</item>
+    </plurals>
+    <string name="step_size_summary">Jelenlegi lépésméret: %1$.2f %2$s</string>
+    <string name="sign_in">Jelentkezzen be Google-fiókjával az Eredmények és a Ranglisták funkciók
+        használatához
+    </string>
+    <string name="signed_in">Bejelentkezve mint %s</string>
+    <string name="export_summary">Mentse adatait .csv fájlba</string>
+    <string name="export_title">Exportálás/Mentés</string>
+    <string name="import_summary">Importálja az előzőleg mentett adatokat</string>
+    <string name="import_title">Importálás/Visszaállítás</string>
+    <string name="set_goal">Cél beállítása</string>
+    <string name="set_step_size">Lépéshossz beállítása</string>
+    <string name="file_cant_read">Hiba: %s nem olvasható</string>
+    <string name="error_file">Hiba történt a %s fájl elérése közben</string>
+    <string name="data_saved">Adat elmentve ide: %s</string>
+    <plurals name="entries_imported">
+        <item quantity="one">%d bejegyzés importálva</item>
+        <item quantity="other">%d bejegyzés importálva</item>
+    </plurals>
+    <plurals name="entries_ignored">
+        <item quantity="one">%d bejegyzés figyelmen kívül lett hagyva, mert nem tartalmazott érvényes adatokat</item>
+        <item quantity="other">%d bejegyzés figyelmen kívül lett hagyva, mert nem tartalmazott érvényes adatokat</item>
+    </plurals>
+    <plurals name="entries_overwritten">
+        <item quantity="one">%d bejegyzés felül lett írva az importált adatokkal</item>
+        <item quantity="other">%d bejegyzés felül lett írva az importált adatokkal</item>
+    </plurals>
+    <string name="sign_in_necessary">Bejelentkezés szükséges</string>
+    <string name="please_sign_in_with_your_google_account">A funkció használatához jelentkezzen be
+        Google fiókjával.
+    </string>
+    <string name="steps">lépések</string>
+    <string name="text_color">Szöveg színe:</string>
+    <string name="background_color">Háttér szín:</string>
+    <string name="settings">Beállítások</string>
+    <string name="achievements">Kitüntetések</string>
+    <string name="leaderboard">Ranglista</string>
+    <string name="faq">GYIK</string>
+    <string name="goal_reached_notification">Cél elérve! %s lépés és számuk nő</string>
+    <string name="notification_text">%s lépés kell még</string>
+    <string name="total">Összes</string>
+    <string name="notification_title">A Pedometer számol</string>
+    <string name="your_progress_will_be_shown_here_soon">E hónapi összesen</string>
+    <string name="average">Átlag</string>
+    <string name="record">Rekord</string>
+    <string name="total_last_7_days">7 napi összesen</string>
+    <string name="average_last_7_days">Utolsó 7 nap átlaga</string>
+    <string name="total_this_month">E hónapi összesen</string>
+    <string name="average_this_month">E hónap átlaga</string>
+    <string name="about_text_links">Ezt az alkalmazást Thomas Hoffmann készítette (<a href="https://www.j4velin.de">www.j4velin.de</a>).\n\nA Pedometer nyílt forráskódú program! A forráskódot és a közreműködők teljes listáját itt találod: <a href="https://github.com/j4velin/Pedometer">GitHub</a>.\n\n</string>
+    <string name="about_app_version">App verzió: %s</string>
+    <string name="since">%s óta</string>
+    <string name="start">Indít</string>
+    <string name="stop">Állj</string>
+    <string name="close">bezár</string>
+    <string name="no_split_active">Nincs aktív megosztott számláló. Kattints a lépés számlálás
+        megkezdéséhez
+    </string>
+    <string name="split_count">Osztott számlálás</string>
+    <string name="no_sensor">Nem található szenzor</string>
+    <string name="no_sensor_explain">Ez az alkalmazás egy külön hardveres lépésérzékelőt igényel -
+        amellyel a készülék nem rendelkezik. Ez az alkalmazás nem fog futni a készüléken.
+    </string>
+    <string name="notification_settings">Értesítési beállítások</string>
+    <string name="permission_activity_recognition">A fizikai tevékenységre vonatkozó engedély nélkül a lépések nem számolhatók</string>
+    <string name="hue">Színárnyalat</string>
+    <string name="saturation">Telítettség</string>
+    <string name="brightness">Fényerő</string>
+    <string name="opacity">Átlátszatlanság</string>
+</resources>

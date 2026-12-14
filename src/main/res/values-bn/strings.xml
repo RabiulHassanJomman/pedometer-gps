@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about">সম্বন্ধে</string>
+    <string name="about_app_version">সংস্করণ: %s</string>
+    <string name="achievements">সাফল্য</string>
+    <string name="average">গড়</string>
+    <string name="average_last_7_days">গত 7 দিনের গড়</string>
+    <string name="average_this_month">এই মাসের গড়</string>
+    <string name="background_color">পেছনের রং:</string>
+    <string name="close">বদ্ধ</string>
+    <string name="steps">পদক্ষেপ</string>
+    <string name="stop">থামান</string>
+    <string name="data_saved">তথ্য সংরক্ষিত %s</string>
+    <string name="about_text_links">এই অ্যাপটি তৈরি করেছেন Thomas Hoffmann (<a href="https://www.j4velin.de">www.j4velin.de</a>)।\n\nPedometer ওপেন সোর্স! কোড এবং অবদানকারীদের সম্পূর্ণ তালিকা পাবেন <a href="https://github.com/j4velin/Pedometer">GitHub</a>-এ।\n\n</string>
+    <string name="export_summary">আপনার তথ্য একটি .csv ফাইলে সংরক্ষণ করুন</string>
+    <string name="goal">লক্ষ্য</string>
+    <string name="set_goal">লক্ষ্য স্থির করুন</string>
+    <string name="set_step_size">পদক্ষেপের দীর্ঘ স্থির করুন</string>
+    <string name="record">রেকর্ড</string>
+    <plurals name="entries_imported">
+        <item quantity="one">%d এন্ট্রি আমদানি হলো</item>
+        <item quantity="other">%d এন্ট্রি আমদানি হলো</item>
+    </plurals>
+    <plurals name="entries_ignored">
+        <item quantity="one">%d এন্ট্রিগুলি উপেক্ষা করা হয়েছিল কারণ তাদের কাছে বৈধ তথ্য নেই</item>
+        <item quantity="other">%d এন্ট্রিগুলি উপেক্ষা করা হয়েছিল কারণ তাদের কাছে বৈধ তথ্য নেই</item>
+    </plurals>
+    <string name="settings">সেটিংস</string>
+    <string name="total">মোট</string>
+    <string name="total_last_7_days">গত 7 দিনে মোট</string>
+    <string name="total_this_month">এই মাস মোট</string>
+    <string name="your_progress_will_be_shown_here_soon">আপনার অগ্রগতি এখানে শীঘ্রই দেখানো হবে</string>
+    <string name="step_size">পদক্ষেপের দীর্ঘ</string>
+    <string name="app_name">প্যাডেমোটার</string>
+    <plurals name="goal_summary">
+        <item quantity="one">বর্তমান লক্ষ্য: %,d টি পদক্ষেপ</item>
+        <item quantity="other">বর্তমান লক্ষ্য: %,d টি পদক্ষেপ</item>
+    </plurals>
+    <string name="import_summary">পূর্বে সংরক্ষিত তথ্য আমদানি করে</string>
+    <string name="no_sensor">সেন্সর পাওয়া যায় নি</string>
+    <string name="start">শুরু</string>
+    <string name="text_color">লেখার রঙ:</string>
+    <string name="step_size_summary">বর্তমান পদক্ষেপের দীর্ঘ: %1$.2f %2$s</string>
+    <string name="split_count">বিভক্ত গণনা</string>
+    <string name="since">%s থেকে</string>
+    <string name="signed_in">%s হিসাবে সাইন ইন</string>
+    <string name="sign_in_necessary">সাইন ইন প্রয়োজনীয়</string>
+    <string name="sign_in">কৃতিত্ব এবং লিডারবোর্ড বৈশিষ্ট্যগুলি ব্যবহার করতে আপনার Google অ্যাকাউন্টের মাধ্যমে সাইন ইন করুন</string>
+    <string name="please_sign_in_with_your_google_account">এই বৈশিষ্ট্যটি ব্যবহার করতে আপনার Google অ্যাকাউন্টের সাথে সাইন ইন করুন।</string>
+    <string name="notification_title">প্যাডেমোটার গণনা করছে</string>
+    <string name="leaderboard">লিডারবোর্ড</string>
+    <string name="no_sensor_explain">এই অ্যাপটি একটি ডেডিকেটেড হার্ডওয়্যার ধাপ সেন্সর প্রয়োজন - যা আপনার ডিভাইসে নেই। এই অ্যাপটি আপনার ডিভাইসে চালানো হবে না।</string>
+    <string name="notification_text">%s পদক্ষেপ যেতে হবে</string>
+    <string name="import_title">আমদানি / পুনরুদ্ধার করুন</string>
+    <string name="export_title">রপ্তানি / ব্যাকআপ</string>
+    <string name="file_cant_read">ত্রুটি: %s পড়া যাচ্ছে না</string>
+    <string name="error_file">ফাইলটি অ্যাক্সেস করার সময় ত্রুটি: %s</string>
+    <string name="faq">FAQ</string>
+    <string name="goal_reached_notification">লক্ষ্যে পৌঁছেছেন ! %s  টি পদক্ষেপ এবং গণনা চলছে</string>
+    <string name="no_split_active">কোন বিভক্ত গণক সক্রিয় নেই. এখন থেকে পদক্ষেপ গণনা চালু করতে শুরুতে ক্লিক করুন</string>
+    <string name="account">অ্যাকাউন্ট</string>
+    <plurals name="entries_overwritten">
+        <item quantity="one">%d এন্ট্রি আমদানি করা তথ্য দিয়ে প্রতিস্থাপিত হয়েছে</item>
+        <item quantity="other">%d এন্ট্রি আমদানি করা তথ্য দিয়ে প্রতিস্থাপিত হয়েছে</item>
+    </plurals>
+    <string name="notification_settings">বিজ্ঞপ্তি সেটিংস</string>
+    <string name="permission_activity_recognition">শারীরিক কার্যকলাপের অনুমতি ছাড়া পদক্ষেপ গণনা করা যায় না</string>
+    <string name="hue">বর্ণ</string>
+    <string name="saturation">সম্পৃক্ততা</string>
+    <string name="brightness">উজ্জ্বলতা</string>
+    <string name="opacity">অস্বচ্ছতা</string>
+</resources>

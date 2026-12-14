@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Schrittzähler</string>
+    <string name="goal">Ziel</string>
+    <string name="step_size">Schrittweite</string>
+    <string name="about">Info</string>
+    <string name="account">Konto</string>
+    <plurals name="goal_summary">
+        <item quantity="one">Aktuelles Ziel: %,d Schritt</item>
+        <item quantity="other">Aktuelles Ziel: %,d Schritte</item>
+    </plurals>
+    <string name="step_size_summary">Aktuelle Schrittweite: %1$.2f %2$s</string>
+    <string name="sign_in">Logge dich mit deinem Google Konto ein um Erfolge zu sammeln und die Bestenslisten zu nutzen</string>
+    <string name="signed_in">Eingeloggt als %s</string>
+    <string name="export_summary">Sichere deine Daten in einer .csv Datei</string>
+    <string name="export_title">Exportieren</string>
+    <string name="import_summary">Lade Daten aus einer .csv Datei</string>
+    <string name="import_title">Importieren</string>
+    <string name="set_goal">Ziel setzen</string>
+    <string name="set_step_size">Schrittweite ändern</string>
+    <string name="file_cant_read">Fehler: %s kann nicht gelesen werden</string>
+    <string name="error_file">Fehler beim Zugriff auf die Datei: %s</string>
+    <string name="data_saved">Daten gespeichert in %s</string>
+    <plurals name="entries_imported">
+        <item quantity="one">%d Eintrag wurde importiert</item>
+        <item quantity="other">%d Einträge wurden importiert</item>
+    </plurals>
+    <plurals name="entries_ignored">
+        <item quantity="one">%d Eintrag wurde ignoriert, da dieser in keinem gültigen Format vorlag</item>
+        <item quantity="other">%d Einträge wurden ignoriert, da diese in keinem gültigen Format vorlagen</item>
+    </plurals>
+    <plurals name="entries_overwritten">
+        <item quantity="one">%d Eintrag wurde mit importierten Daten überschrieben</item>
+        <item quantity="other">%d Einträge wurden mit importierten Daten überschrieben</item>
+    </plurals>
+    <string name="sign_in_necessary">Login erforderlich</string>
+    <string name="please_sign_in_with_your_google_account">Bitte logge dich mit deinem Google Konto ein um diese Funktion zu nutzen.</string>
+    <string name="steps">Schritte</string>
+    <string name="text_color">Text-Farbe:</string>
+    <string name="background_color">Hintergrund-Farbe:</string>
+    <string name="settings">Einstellungen</string>
+    <string name="achievements">Errungenschaften</string>
+    <string name="leaderboard">Bestenliste</string>
+    <string name="faq">FAQ</string>
+    <string name="goal_reached_notification">Ziel erreicht! Schon über %s Schritte</string>
+    <string name="notification_text">Ziel wird in %s Schritten erreicht</string>
+    <string name="total">Gesamt</string>
+    <string name="notification_title">Schrittzähler aktiv</string>
+    <string name="your_progress_will_be_shown_here_soon">Dein Fortschritt wird bald aktualisiert</string>
+    <string name="average">Durchschnitt</string>
+    <string name="record">Rekord</string>
+    <string name="total_last_7_days">Gesamt letzte 7 Tage</string>
+    <string name="average_last_7_days">Durchschnitt der letzten 7 Tage</string>
+    <string name="total_this_month">Gesamt diesen Monat</string>
+    <string name="average_this_month">Durchschnitt diesen Monat</string>
+    <string name="about_text_links">Diese App wurde von Thomas Hoffmann (<a href="https://www.j4velin.de">www.j4velin.de</a>) erstellt.\n\nDie App ist Open Source! Den Quellcode und die vollständige Liste aller Mitwirkenden gibt es auf <a href="https://github.com/j4velin/Pedometer">GitHub</a>.\n\n</string>
+    <string name="about_app_version">App Version: %s</string>
+    <string name="since">Seit %s</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="close">schließen</string>
+    <string name="no_split_active">Kein Split-Counter aktiv. Klicke auf Start um die Schritte ab jetzt zu zählen.</string>
+    <string name="split_count">Split-Counter</string>
+    <string name="no_sensor">Sensor nicht gefunden</string>
+    <string name="no_sensor_explain">Diese App benötigt einen dedizierten Hardware Schritt-Zähler Sensor - dein Gerät scheint einen solchen aber nicht zu besitzen. Die App wird auf diesem Gerät daher nicht funktionieren.</string>
+    <string name="notification_settings">Benachrichtigungseinstellungen</string>
+    <string name="permission_activity_recognition">Ohne die Berechtigung für körperliche Aktivitäten können keine Schritte gezählt werden</string>
+    <string name="hue">Farbton</string>
+    <string name="saturation">Sättigung</string>
+    <string name="brightness">Helligkeit</string>
+    <string name="opacity">Deckkraft</string>
+</resources>

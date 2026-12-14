@@ -1,0 +1,77 @@
+<resources>
+
+    <string name="about_app_version">Versione App: %s</string>
+    <string name="app_name">Pedometro</string>
+    <string name="average">In media</string>
+    <string name="average_last_7_days">In media negli ultimi 7 giorni</string>
+    <string name="average_this_month">In media questo mese</string>
+    <string name="background_color">Colore di sfondo:</string>
+    <string name="close">chiudi</string>
+    <string name="data_saved">Dati Salvati in %s</string>
+    <string name="error_file">Errore nell\'accedere al file: %s</string>
+    <string name="about">Info</string>
+    <string name="achievements">Risultati</string>
+    <string name="about_text_links">Quest\'app è stata creata da Thomas Hoffmann (<a href="https://www.j4velin.de">www.j4velin.de</a>).\n\nPedometro è open source! Trovi il codice e l\'elenco completo di chi ha contribuito su <a href="https://github.com/j4velin/Pedometer">GitHub</a>.\n\n</string>
+    <string name="export_summary">Salva i tuoi dati in un file .csv</string>
+    <string name="export_title">Esporta/Backup</string>
+    <string name="faq">FAQ</string>
+    <string name="file_cant_read">Errore: %s non può essere letto</string>
+    <string name="goal">Obiettivo</string>
+    <string name="goal_reached_notification">Obiettivo raggiunto! %s passi </string>
+    <plurals name="goal_summary">
+        <item quantity="one">Obiettivo attuale: %,d passo</item>
+        <item quantity="many">Obiettivo attuale: %,d passi</item>
+        <item quantity="other">Obiettivo attuale: %,d passi</item>
+    </plurals>
+    <string name="import_summary">Importa i dati salvati in precedenza</string>
+    <string name="import_title">Importa/Ripristina</string>
+    <string name="leaderboard">Classifiche</string>
+    <string name="no_split_active">Nessun contatore parziale arrivo. Premi per iniziare il conteggio dei passi da qui</string>
+    <string name="notification_text">%s passi mancanti</string>
+    <string name="notification_title">Sto contando i passi</string>
+    <string name="please_sign_in_with_your_google_account">Per favore fai il login con il tuo account Google per usare questa funzionalità.</string>
+    <string name="record">Record</string>
+    <string name="set_goal">Imposta obiettivo</string>
+    <string name="set_step_size">Imposta lunghezza del passo</string>
+    <string name="settings">Impostazioni</string>
+    <string name="sign_in">Esegui il login con il tuo account Google per utilizzare le funzionalità "Risultati" e "Classifiche"</string>
+    <string name="sign_in_necessary">Devi effettuare il login</string>
+    <string name="signed_in">Connesso come %s</string>
+    <string name="since">Dal %s</string>
+    <string name="split_count">Contatore parziale</string>
+    <string name="start">Start</string>
+    <string name="step_size">Lunghezza passo</string>
+    <string name="step_size_summary">Lunghezza del passo attuale: %1$.2f %2$s</string>
+    <string name="steps">passi</string>
+    <string name="stop">Stop</string>
+    <string name="text_color">Colore del testo:</string>
+    <string name="total">In totale</string>
+    <string name="total_last_7_days">In totale negli ultimi 7 giorni</string>
+    <string name="total_this_month">In totale questo mese</string>
+    <string name="your_progress_will_be_shown_here_soon">I tuoi progressi saranno presto visibili qui</string>
+    <plurals name="entries_ignored">
+        <item quantity="one">%d voce è stata saltata poiché non conteneva dati validi</item>
+        <item quantity="many">%d voci sono state saltate poiché non contenevano dati validi</item>
+        <item quantity="other">%d voci sono state saltate poiché non contenevano dati validi</item>
+    </plurals>
+    <plurals name="entries_imported">
+        <item quantity="one">È stata importata %d voce</item>
+        <item quantity="many">Sono state importate %d voci</item>
+        <item quantity="other">Sono state importate %d voci</item>
+    </plurals>
+
+    <string name="account">Account</string>
+    <plurals name="entries_overwritten">
+        <item quantity="one">%d voce è stata sovrascritta con i dati importati</item>
+        <item quantity="many">%d voci sono state sovrascritte con i dati importati</item>
+        <item quantity="other">%d voci sono state sovrascritte con i dati importati</item>
+    </plurals>
+    <string name="no_sensor">Sensore non trovato</string>
+    <string name="no_sensor_explain">Questa app richiede un sensore hardware dedicato per il conteggio dei passi, che il tuo dispositivo non ha. L\'app non funzionerà sul tuo dispositivo.</string>
+    <string name="notification_settings">Impostazioni notifiche</string>
+    <string name="permission_activity_recognition">Senza l\'autorizzazione per l\'attività fisica non è possibile contare i passi</string>
+    <string name="hue">Tonalità</string>
+    <string name="saturation">Saturazione</string>
+    <string name="brightness">Luminosità</string>
+    <string name="opacity">Opacità</string>
+</resources>

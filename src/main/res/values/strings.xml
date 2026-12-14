@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+
+    <string name="app_name">Pedometer</string>
+    <string name="goal">Goal</string>
+    <string name="step_size">Step size</string>
+    <string name="about">About</string>
+    <string name="account">Account</string>
+    <plurals name="goal_summary">
+        <item quantity="one">Current goal: %,d step</item>
+        <item quantity="other">Current goal: %,d steps</item>
+    </plurals>
+    <string name="step_size_summary">Current step size: %1$.2f %2$s</string>
+    <string name="sign_in">Sign in with your Google account to use the Achievements and Leaderboards features</string>
+    <string name="signed_in">Signed in as %s</string>
+    <string name="export_summary">Save your data in a .csv file</string>
+    <string name="export_title">Export/Backup</string>
+    <string name="import_summary">Imports previously saved data</string>
+    <string name="import_title">Import/Restore</string>
+    <string name="set_goal">Set goal</string>
+    <string name="set_step_size">Set step size</string>
+    <string name="file_cant_read">Error: %s can not be read</string>
+    <string name="error_file">Error accessing the file: %s</string>
+    <string name="data_saved">Data saved in %s</string>
+    <plurals name="entries_imported">
+        <item quantity="one">%d entry imported</item>
+        <item quantity="other">%d entries imported</item>
+    </plurals>
+    <plurals name="entries_ignored">
+        <item quantity="one">%d entry was ignored as it did not contain valid data</item>
+        <item quantity="other">%d entries were ignored as they did not contain valid data</item>
+    </plurals>
+    <plurals name="entries_overwritten">
+        <item quantity="one">%d entry was overwritten with imported data</item>
+        <item quantity="other">%d entries were overwritten with imported data</item>
+    </plurals>
+    <string name="sign_in_necessary">Sign in necessary</string>
+    <string name="please_sign_in_with_your_google_account">Please sign in with your Google account to use this feature.</string>
+    <string name="steps">steps</string>
+    <string name="text_color">Text color:</string>
+    <string name="background_color">Background color:</string>
+    <string name="settings">Settings</string>
+    <string name="achievements">Achievements</string>
+    <string name="leaderboard">Leaderboard</string>
+    <string name="faq">FAQ</string>
+    <string name="goal_reached_notification">Goal reached! %s steps and counting</string>
+    <string name="notification_text">%s steps to go</string>
+    <string name="total">Total</string>
+    <string name="notification_title">Pedometer is counting</string>
+    <string name="your_progress_will_be_shown_here_soon">Your progress will be shown here soon</string>
+    <string name="average">Average</string>
+    <string name="record">Record</string>
+    <string name="total_last_7_days">Total last 7 days</string>
+    <string name="average_last_7_days">Average last 7 days</string>
+    <string name="total_this_month">Total this month</string>
+    <string name="average_this_month">Average this month</string>
+    <string name="about_text_links">This app was created by Thomas Hoffmann (<a href="https://www.j4velin.de">www.j4velin.de</a>).\n\nPedometer is open source! Get the code and the full list of contributors from <a href="https://github.com/j4velin/Pedometer">GitHub</a>.\n\n</string>
+    <string name="about_app_version">App version: %s</string>
+    <string name="since">Since %s</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="close">close</string>
+    <string name="no_split_active">No split counter active. Click start to count the steps from now on</string>
+    <string name="split_count">Split count</string>
+    <string name="no_sensor">Sensor not found</string>
+    <string name="no_sensor_explain">This app requires a dedicated hardware step sensor - which your device does not have. This app won\'t run on your device.</string>
+    <string name="notification_settings">Notification settings</string>
+    <string name="permission_activity_recognition">Steps can not be counted without the physical activity permission</string>
+    <string name="hue">Hue</string>
+    <string name="saturation">Saturation</string>
+    <string name="brightness">Brightness</string>
+    <string name="opacity">Opacity</string>
+    <string name="gps_tracking">GPS tracking</string>
+    <string name="gps_off">Tracking is off</string>
+    <string name="gps_walking">On foot</string>
+    <string name="gps_vehicle">In a vehicle: steps are not counted</string>
+    <string name="gps_start">Start tracking</string>
+    <string name="gps_stop">Stop tracking</string>
+    <string name="gps_permission">Allow precise location to use GPS tracking</string>
+    <string name="gps_stride">Stride: %1$.0f cm (learned from %2$d walks)</string>
+    <string name="gps_day">%1$s: walked %2$.2f km, vehicle %3$.2f km</string>
+</resources>

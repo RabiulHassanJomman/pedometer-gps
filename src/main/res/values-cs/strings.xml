@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pedometer</string>
+    <string name="goal">Cíl</string>
+    <string name="step_size">Délka kroku</string>
+    <string name="about">O aplikaci</string>
+    <string name="account">Účet</string>
+    <plurals name="goal_summary">
+        <item quantity="one">Současný cíl: %,d krok</item>
+        <item quantity="few">Současný cíl: %,d kroky</item>
+        <item quantity="many">Současný cíl: %,d kroků</item>
+        <item quantity="other">Současný cíl: %,d kroků</item>
+    </plurals>
+    <string name="step_size_summary">Současná délka kroku: %1$.2f %2$s</string>
+    <string name="sign_in">Chcete-li používat funkce Üspěchy a Žebříčky, přihlaste se pomocí účtu Google</string>
+    <string name="signed_in">Příhlášen/a jako %s</string>
+    <string name="export_summary">Uložit data jako .csv soubor</string>
+    <string name="export_title">Export/Záloha</string>
+    <string name="import_summary">Import dříve uložených dat</string>
+    <string name="import_title">Import/Obnovit</string>
+    <string name="set_goal">Nastavit cíl</string>
+    <string name="set_step_size">Nastavit délku kroku</string>
+    <string name="file_cant_read">Chyba: %s nelze přečíst</string>
+    <string name="error_file">Chyba přístupu k souboru: %s</string>
+    <string name="data_saved">Data uložena v %s</string>
+    <plurals name="entries_imported">
+        <item quantity="one">%d položka importována</item>
+        <item quantity="few">%d položky importovány</item>
+        <item quantity="many">%d importovaných položek</item>
+        <item quantity="other">%d importovaných položek</item>
+    </plurals>
+    <plurals name="entries_ignored">
+        <item quantity="one">%d položka byla ignorována, protože neobsahovala platná data</item>
+        <item quantity="few">%d položky byly ignorovány, protože neobsahovaly platná data</item>
+        <item quantity="many">%d položek bylo ignorováno, protože neobsahovaly platná data</item>
+        <item quantity="other">%d položek bylo ignorováno, protože neobsahovaly platná data</item>
+    </plurals>
+    <plurals name="entries_overwritten">
+        <item quantity="one">%d položka byla přepsána importovanými daty</item>
+        <item quantity="few">%d položky byly přepsány importovanými daty</item>
+        <item quantity="many">%d položek bylo přepsáno importovanými daty</item>
+        <item quantity="other">%d položek bylo přepsáno importovanými daty</item>
+    </plurals>
+    <string name="sign_in_necessary">Je nutné se přihlásit</string>
+    <string name="please_sign_in_with_your_google_account">Chcete-li tuto funkci používat, přihlaste se pomocí účtu Google.</string>
+    <string name="steps">kroků</string>
+    <string name="text_color">Barva textu:</string>
+    <string name="background_color">Barva pozadí:</string>
+    <string name="settings">Nastavení</string>
+    <string name="achievements">Úspěchy</string>
+    <string name="leaderboard">Žebříčky</string>
+    <string name="faq">FAQ</string>
+    <string name="goal_reached_notification">Cíl splněn! %s kroků a jedeme dál</string>
+    <string name="notification_text">%s kroků zbývá</string>
+    <string name="total">Celkem</string>
+    <string name="notification_title">Krokoměr počítá</string>
+    <string name="your_progress_will_be_shown_here_soon">Váš pokrok se zde brzy zobrazí</string>
+    <string name="average">Průměr</string>
+    <string name="record">Rekord</string>
+    <string name="total_last_7_days">Celkem za týden</string>
+    <string name="average_last_7_days">Průměr za týden</string>
+    <string name="total_this_month">Celkem tento měsíc</string>
+    <string name="average_this_month">Průměr tento měsíc</string>
+    <string name="about_text_links">Tuto aplikaci vytvořil Thomas Hoffmann (<a href="https://www.j4velin.de">www.j4velin.de</a>).\n\nPedometer je open source! Kód a úplný seznam přispěvatelů najdete na <a href="https://github.com/j4velin/Pedometer">GitHub</a>.\n\n</string>
+    <string name="about_app_version">Verze aplikace: %s</string>
+    <string name="since">Od %s</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="close">zavřít</string>
+    <string name="no_split_active">Není aktivní žádné rozdělené počítání. Kliknutím na tlačítko start se od této chvíle počítají kroky odděleně</string>
+    <string name="split_count">Rozdělení počtu</string>
+    <string name="no_sensor">Snímač nenalezen</string>
+    <string name="no_sensor_explain">Tato aplikace vyžaduje speciální hardwarový snímač kroků, který vaše zařízení nemá. Tato aplikace nebude na vašem zařízení spuštěna.</string>
+    <string name="notification_settings">Nastavení oznámení</string>
+    <string name="permission_activity_recognition">Bez oprávnění k fyzické aktivitě nelze počítat kroky</string>
+    <string name="hue">Odstín</string>
+    <string name="saturation">Sytost</string>
+    <string name="brightness">Jas</string>
+    <string name="opacity">Krytí</string>
+</resources>

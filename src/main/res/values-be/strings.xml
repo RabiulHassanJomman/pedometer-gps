@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Pedometer</string>
+    <string name="goal">Мэта</string>
+    <string name="step_size">Даўжыня кроку</string>
+    <string name="about">Звесткі</string>
+    <string name="account">Конт</string>
+    <plurals name="goal_summary">
+        <item quantity="one">Дзейная мэта: %,d крок</item>
+        <item quantity="few">Дзейная мэта: %,d крокі</item>
+        <item quantity="many">Дзейная мэта: %,d крокаў</item>
+        <item quantity="other">Дзейная мэта: %,d крокаў</item>
+    </plurals>
+    <string name="step_size_summary">Дзейная даўжыня: %1$.2f %2$s</string>
+    <string name="sign_in">Зайсці пад вашым Google-контам, каб выконваць Дасягненні і бачыць табліце лідараў</string>
+    <string name="signed_in">Зайсці як %s</string>
+    <string name="export_summary">Захоўвае вашы даныя ў CSV-файл</string>
+    <string name="export_title">Экспарт/Рэзерваванне</string>
+    <string name="import_summary">Імпартуе раней захаваныя даныя</string>
+    <string name="import_title">Імпарт/Аднаўленне</string>
+    <string name="set_goal">Задаць мэту</string>
+    <string name="set_step_size">Задаць даўжыню кроку</string>
+    <string name="file_cant_read">Памылка: %s не чытаецца</string>
+    <string name="error_file">Памылка доступу да файла: %s</string>
+    <string name="data_saved">Даныя захаваныя ў %s</string>
+    <plurals name="entries_imported">
+        <item quantity="one">%d запіс імпартаваны</item>
+        <item quantity="few">%d запісы імпартаваны</item>
+        <item quantity="many">%d запісаў імпартавана</item>
+        <item quantity="other">%d запісаў імпартавана</item>
+    </plurals>
+    <plurals name="entries_ignored">
+        <item quantity="one">%d запіс праігнараваны, бо ён не змяшчае правільных даных</item>
+        <item quantity="few">%d запісы праігнараваны, бо яны не змяшчаюць правільных даных</item>
+        <item quantity="many">%d запісаў праігнаравана, бо яны не змяшчаюць правільных даных</item>
+        <item quantity="other">%d запісаў праігнаравана, бо яны не змяшчаюць правільных даных</item>
+    </plurals>
+    <plurals name="entries_overwritten">
+        <item quantity="one">%d запіс перазапісаны імпартаванымі данымі</item>
+        <item quantity="few">%d запісы перазапісаны імпартаванымі данымі</item>
+        <item quantity="many">%d запісаў перазапісана імпартаванымі данымі</item>
+        <item quantity="other">%d запісаў перазапісана імпартаванымі данымі</item>
+    </plurals>
+    <string name="sign_in_necessary">Уваход неабходны</string>
+    <string name="please_sign_in_with_your_google_account">Калі ласка, зайдзіце пад вашым Google-контам каб скарыстацца гэтай магчымасцю.</string>
+    <string name="steps">крокі</string>
+    <string name="text_color">Колер тэксту:</string>
+    <string name="background_color">Колер фону:</string>
+    <string name="settings">Налады</string>
+    <string name="achievements">Дасягненні</string>
+    <string name="leaderboard">Лідары</string>
+    <string name="faq">FAQ</string>
+    <string name="goal_reached_notification">Мэта дасягнутая! %s крокаў і іх колькасць расце</string>
+    <string name="notification_text">%s крокаў да мэты</string>
+    <string name="total">Усяго</string>
+    <string name="notification_title">Pedometer лічыць крокі</string>
+    <string name="your_progress_will_be_shown_here_soon">Ваш прагрэс будзе паказаны тут у бліжэйшы час</string>
+    <string name="average">Сярэдняе</string>
+    <string name="record">Рэкорд</string>
+    <string name="total_last_7_days">Усяго за апошнія 7 дзён</string>
+    <string name="average_last_7_days">Сярэдняе за апошнія 7 дзён</string>
+    <string name="total_this_month">Усяго за месяц</string>
+    <string name="average_this_month">Сярэдняе за месяц</string>
+    <string name="about_text_links">Гэтае прыкладанне стварыў Thomas Hoffmann (<a href="https://www.j4velin.de">www.j4velin.de</a>).\n\nPedometer — праграма з адкрытым кодам! Зыходны код і поўны спіс удзельнікаў можна атрымаць на <a href="https://github.com/j4velin/Pedometer">GitHub</a>.\n\n</string>
+    <string name="about_app_version">Версія прыкладання: %s</string>
+    <string name="since">Пачанаючы з %s</string>
+    <string name="start">Пачаць</string>
+    <string name="stop">Спыніць</string>
+    <string name="close">закрыць</string>
+    <string name="no_split_active">Адасоблены лічыльнік неактыўны. Націсніце «пачаць», каб лічыць крокі адсюль.</string>
+    <string name="split_count">Адасобіць лічыльнік</string>
+    <string name="no_sensor">Датчык не знойдзены</string>
+    <string name="no_sensor_explain">Гэтае прыкладанне патрабуе адмысловы апаратны датчык крокаў, якога няма на вашай прыладзе. Гэтае прыкладанне не будзе працаваць на вашай прыладзе.</string>
+    <string name="notification_settings">Налады абвестак</string>
+    <string name="permission_activity_recognition">Без дазволу «Фізічная актыўнасць» нельга лічыць крокі</string>
+    <string name="hue">Адценне</string>
+    <string name="saturation">Насычанасць</string>
+    <string name="brightness">Яркасць</string>
+    <string name="opacity">Непразрыстасць</string>
+</resources>

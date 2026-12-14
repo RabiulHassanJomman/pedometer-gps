@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+
+    <string name="app_name">Pedometer</string>
+    <string name="goal">Mål</string>
+    <string name="step_size">Steglängd</string>
+    <string name="about">Om</string>
+    <string name="account">Konto</string>
+    <plurals name="goal_summary">
+        <item quantity="one">Nuvarande mål: %,d steg</item>
+        <item quantity="other">Nuvarande mål: %,d steg</item>
+    </plurals>
+    <string name="step_size_summary">Nuvarande steglängd: %1$.2f %2$s</string>
+    <string name="sign_in">Logga in med ditt Googlekonto för att använda prestationer och topplistor</string>
+    <string name="signed_in">Inloggad som %s</string>
+    <string name="export_summary">Spara data i CSV-format</string>
+    <string name="export_title">Exportera/Säkerhetskopiera</string>
+    <string name="import_summary">Importera tidigare sparad data</string>
+    <string name="import_title">Importera/Återställa</string>
+    <string name="set_goal">Ange mål</string>
+    <string name="set_step_size">Ange steglängd</string>
+    <string name="file_cant_read">Fel: %s kan inte läsas</string>
+    <string name="error_file">Fel vid filåtkomst: %s</string>
+    <string name="data_saved">Data sparad i %s</string>
+    <plurals name="entries_imported">
+        <item quantity="one">%d post importerad</item>
+        <item quantity="other">%d poster importerade</item>
+    </plurals>
+    <plurals name="entries_ignored">
+        <item quantity="one">%d post ignorerades eftersom den inte innehöll giltig data</item>
+        <item quantity="other">%d poster ignorerades eftersom de inte innehöll valid data</item>
+    </plurals>
+    <plurals name="entries_overwritten">
+        <item quantity="one">%d post skrevs över med importerad data</item>
+        <item quantity="other">%d poster skrevs över med importerad data</item>
+    </plurals>
+    <string name="sign_in_necessary">Inloggning nödvändig</string>
+    <string name="please_sign_in_with_your_google_account">Logga in med ditt konto på Google för att använda den här funktionen.</string>
+    <string name="steps">steg</string>
+    <string name="text_color">Textfärg:</string>
+    <string name="background_color">Bakgrundsfärg:</string>
+    <string name="settings">Inställningar</string>
+    <string name="achievements">Prestationer</string>
+    <string name="leaderboard">Topplistor</string>
+    <string name="faq">FAQ</string>
+    <string name="goal_reached_notification">Mål nått! %s steg hittills</string>
+    <string name="notification_text">%s steg kvar</string>
+    <string name="total">Totalt</string>
+    <string name="notification_title">Pedometer är aktiv</string>
+    <string name="your_progress_will_be_shown_here_soon">Dina framsteg kommer att visas här snart</string>
+    <string name="average">Genomsnitt</string>
+    <string name="record">Rekord</string>
+    <string name="total_last_7_days">Totalt senaste 7 dagarna</string>
+    <string name="average_last_7_days">Genomsnitt senaste 7 dagarna</string>
+    <string name="total_this_month">Totalt den här månaden</string>
+    <string name="average_this_month">Genomsnitt den här månaden</string>
+    <string name="about_text_links">Den här appen skapades av Thomas Hoffmann (<a href="https://www.j4velin.de">www.j4velin.de</a>).\n\nPedometer är öppen källkod! Hämta koden och en fullständig lista över alla som bidragit på <a href="https://github.com/j4velin/Pedometer">GitHub</a>.\n\n</string>
+    <string name="about_app_version">Appens version: %s</string>
+    <string name="since">Sedan %s</string>
+    <string name="start">Start</string>
+    <string name="stop">Stopp</string>
+    <string name="close">stäng</string>
+    <string name="no_split_active">Ingen delad räknare aktiv. Tryck start för att räkna stegen från och med nu</string>
+    <string name="split_count">Dela räknare</string>
+    <string name="no_sensor">Sensor hittades inte</string>
+    <string name="no_sensor_explain">Denna app kräver en dedikerad stegräknare i hårdvara, som din enhet saknar. Den här appen kan inte köra på din enhet.</string>
+    <string name="notification_settings">Notifieringsinställningar</string>
+    <string name="permission_activity_recognition">Steg kan inte räknas utan behörigheten för fysisk aktivitet</string>
+    <string name="hue">Nyans</string>
+    <string name="saturation">Mättnad</string>
+    <string name="brightness">Ljusstyrka</string>
+    <string name="opacity">Opacitet</string>
+</resources>

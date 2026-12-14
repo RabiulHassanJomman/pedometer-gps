@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Pedometer</string>
+    <string name="goal">目标</string>
+    <string name="step_size">步幅</string>
+    <string name="about">关于</string>
+    <string name="account">帐户</string>
+    <plurals name="goal_summary">
+        <item quantity="other">当前的目标: %,d 步</item>
+    </plurals>
+    <string name="step_size_summary">当前步幅: %1$.2f %2$s</string>
+    <string name="sign_in">登录您的谷歌帐户来使用成就和排行榜功能</string>
+    <string name="signed_in">以 %s 登录</string>
+    <string name="export_summary">保存您的数据到 csv 文件</string>
+    <string name="export_title">导出/保存</string>
+    <string name="import_summary">导入之前保存的数据</string>
+    <string name="import_title">导入/还原</string>
+    <string name="set_goal">设定目标</string>
+    <string name="set_step_size">设定步幅</string>
+    <string name="file_cant_read">错误：无法读取 %s</string>
+    <string name="error_file">访问文件错误：%s</string>
+    <string name="data_saved">数据保存到 %s</string>
+    <plurals name="entries_imported">
+        <item quantity="other">%d 项条目已导入</item>
+    </plurals>
+    <plurals name="entries_ignored">
+        <item quantity="other">%d 项条目被跳过，因为它们不包含有效数据</item>
+    </plurals>
+    <string name="sign_in_necessary">必须要登录</string>
+    <string name="please_sign_in_with_your_google_account">请登录您的 Google 帐户才能使用此功能。</string>
+    <string name="steps">步</string>
+    <string name="text_color">文字颜色：</string>
+    <string name="background_color">背景颜色：</string>
+    <string name="settings">设置</string>
+    <string name="achievements">成就</string>
+    <string name="leaderboard">排行榜</string>
+    <string name="faq">常见问题</string>
+    <string name="goal_reached_notification">达成目标！已走了 %s 步</string>
+    <string name="notification_text">还有 %s 步</string>
+    <string name="total">共计</string>
+    <string name="notification_title">Pedometer 正在记步</string>
+    <string name="your_progress_will_be_shown_here_soon">您的进度很快会在这显示</string>
+    <string name="average">每日</string>
+    <string name="record">最高纪录</string>
+    <string name="total_last_7_days">最近 7 天共计</string>
+    <string name="average_last_7_days">最近 7 天平均</string>
+    <string name="total_this_month">本月共计</string>
+    <string name="average_this_month">本月平均</string>
+    <string name="about_text_links">此应用由 Thomas Hoffmann（<a href="https://www.j4velin.de">www.j4velin.de</a>）开发。\n\nPedometer 是开源软件！可在 <a href="https://github.com/j4velin/Pedometer">GitHub</a> 上获取源代码和完整的贡献者列表。\n\n</string>
+    <string name="about_app_version">应用版本：%s</string>
+    <string name="since">自 %s 起</string>
+    <string name="start">开始</string>
+    <string name="stop">停止</string>
+    <string name="close">关闭</string>
+    <string name="no_split_active">分段计步器未启动。点击“开始”从现在起计步</string>
+    <string name="split_count">分段计步</string>
+    <string name="no_sensor">未找到传感器</string>
+    <string name="no_sensor_explain">此应用需要专用的硬件计步传感器，而您的设备没有。此应用无法在您的设备上运行。</string>
+    <plurals name="entries_overwritten">
+        <item quantity="other">%d 项条目已被导入的数据覆盖</item>
+    </plurals>
+    <string name="notification_settings">通知设置</string>
+    <string name="permission_activity_recognition">没有身体活动权限，无法计步</string>
+    <string name="hue">色相</string>
+    <string name="saturation">饱和度</string>
+    <string name="brightness">亮度</string>
+    <string name="opacity">不透明度</string>
+</resources>
