@@ -76,8 +76,6 @@
     <string name="gps_off">Tracking is off</string>
     <string name="gps_walking">On foot</string>
     <string name="gps_vehicle">In a vehicle: steps are not counted</string>
-    <string name="gps_start">Start tracking</string>
-    <string name="gps_stop">Stop tracking</string>
     <string name="gps_stopped">GPS tracking stopped</string>
     <string name="gps_tap_to_resume">Tap to resume it</string>
     <string name="gps_permission">Allow precise location to use GPS tracking</string>
@@ -103,7 +101,6 @@
     <string name="burned_parts">Resting %1$.0f + digestion %2$.0f + walking %3$.0f. Other activity isn\'t counted. Tap to edit profile.</string>
     <string name="goal_progress">%1$d%% of %2$,d steps</string>
     <string name="set_today_steps">Set today\'s steps</string>
-    <string name="heatmap">Walking and vehicle map</string>
     <!-- home screen cards -->
     <string name="insights">Insights</string>
     <string name="trends">Trends</string>
@@ -184,4 +181,5 @@
     <string name="changed_to_ride">Changed to a ride. The app will learn from it.</string>
     <string name="changed_to_walk">Changed to a walk. The app will learn from it.</string>
     <string name="profile_saved">Profile saved</string>
+    <string name="gps_not_running">Waiting to start: open the app with location allowed</string>
 </resources>

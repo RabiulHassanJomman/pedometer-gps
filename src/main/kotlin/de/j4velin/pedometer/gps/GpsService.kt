@@ -39,6 +39,7 @@ class GpsService : Service(), LocationListener, SensorEventListener {
     private var lastPoint: Location? = null
     private var lastPointSteps: Int? = null
     private var engine: MotionEngine? = null
+    private var gate = MovementGate()
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -65,6 +66,7 @@ class GpsService : Service(), LocationListener, SensorEventListener {
         }
         getSystemService(NotificationManager::class.java).cancel(RESUME_NOTIFICATION_ID)
         engine = MotionEngine(store.stride, store.samples, store.limits)
+        gate = MovementGate()
         val sm = getSystemService(SensorManager::class.java)
         sm.getDefaultSensor(Sensor.TYPE_STEP_COUNTER)?.let {
             sm.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL, 0)
@@ -75,16 +77,26 @@ class GpsService : Service(), LocationListener, SensorEventListener {
 
     override fun onLocationChanged(location: Location) {
         val engine = engine ?: return
-        if (!location.hasAccuracy()) return
+        if (!location.hasAccuracy() || location.accuracy > 25f) return
+        val time = location.elapsedRealtimeNanos / 1_000_000
+        val speed = if (location.hasSpeed()) location.speed else null
+        if (!gate.moving(time, speed, engine.mode == Mode.VEHICLE)) {
+            // show where the phone is once, then leave the marker alone until it really moves
+            if (here == null) {
+                here = location
+                state.value = state.value.copy(updates = state.value.updates + 1)
+            }
+            return
+        }
         // corrections in the journal change them while tracking runs
         engine.limits = store.limits
         val delta = engine.onFix(
             Fix(
-                location.elapsedRealtimeNanos / 1_000_000, location.latitude,
+                time, location.latitude,
                 location.longitude, location.accuracy
             )
         )
-        if (location.accuracy <= 25f) here = location
+        here = location
         record(location, engine.mode, delta)
         apply(delta)
     }
@@ -113,7 +125,9 @@ class GpsService : Service(), LocationListener, SensorEventListener {
         val value = event.values[0]
         if (value > Int.MAX_VALUE) return
         app.accounting.onStepCounter(value.toInt())
-        apply(engine.onSteps(SystemClock.elapsedRealtime(), value.toInt()))
+        val time = SystemClock.elapsedRealtime()
+        gate.onSteps(time, value.toInt())
+        apply(engine.onSteps(time, value.toInt()))
     }
 
     private fun apply(delta: Delta) {
@@ -179,9 +193,9 @@ class GpsService : Service(), LocationListener, SensorEventListener {
             context, Manifest.permission.ACCESS_FINE_LOCATION
         ) == PackageManager.PERMISSION_GRANTED
 
-        /** Whether the user turned tracking on: it should run until they turn it off */
+        /** Tracking is on unless the user turned it off in the settings */
         fun isWanted(context: Context) =
-            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(WANTED, false)
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(WANTED, true)
 
         private fun setWanted(context: Context, on: Boolean) {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(WANTED, on)

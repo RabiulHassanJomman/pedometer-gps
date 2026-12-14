@@ -60,7 +60,6 @@ import de.j4velin.pedometer.insights.Walks
 import de.j4velin.pedometer.ui.theme.PedometerTheme
 import java.text.NumberFormat
 import kotlin.math.roundToInt
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /** One walk: its times, distance, estimated steps, energy, pace and its speed over time */
@@ -109,7 +108,7 @@ private fun WalkScreen(walk: Walk, onBack: () -> Unit) {
     var speeds by remember { mutableStateOf<List<Double>?>(null) }
     var fixing by remember { mutableStateOf(false) }
     LaunchedEffect(walk) {
-        speeds = withContext(Dispatchers.IO) {
+        speeds = withContext(PedometerApp.get(context).io) {
             TrackStore(context).use { Walks.speeds(it.points(walk.start), walk) }
         }
     }

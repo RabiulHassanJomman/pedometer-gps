@@ -59,9 +59,9 @@ class GpsResumeTest {
     }
 
     @Test
-    fun neverTurnedOnStaysOff() {
+    fun trackingIsOnByDefault() {
         GpsService.resume(app)
-        assertNull(startedServices().firstOrNull {
+        assertEquals(1, startedServices().count {
             it.component?.className == GpsService::class.java.name
         })
     }

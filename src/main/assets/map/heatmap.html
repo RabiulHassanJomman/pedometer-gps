@@ -107,7 +107,7 @@ function draw() {
   } else if (follow && data.here) {
     map.panTo(data.here);
   }
-  var note = data.walk ? '' : !data.tracking ? 'Tracking is off. Start it to record your route.'
+  var note = data.walk ? '' : !data.tracking ? 'GPS tracking is off. Turn it on in Settings.'
     : !all.length ? 'Waiting for GPS. Walk a little outdoors.' : '';
   document.getElementById('note').textContent = note;
   document.getElementById('note').style.display = note ? 'block' : 'none';

@@ -101,6 +101,7 @@ class MainActivity : ComponentActivity() {
 
     private val permissionRequest =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+            GpsService.resume(this)
             if (SensorListener.hasPermission(this)) {
                 SensorListener.start(this)
             } else {
@@ -139,10 +140,14 @@ class MainActivity : ComponentActivity() {
             ) {
                 add(Manifest.permission.POST_NOTIFICATIONS)
             }
+            if (GpsService.isWanted(this@MainActivity) && !GpsService.hasPermission(this@MainActivity)) {
+                add(Manifest.permission.ACCESS_FINE_LOCATION)
+                add(Manifest.permission.ACCESS_COARSE_LOCATION)
+            }
         }
-        if (missing.isEmpty()) {
-            SensorListener.start(this)
-        } else if (firstStart) {
+        // does nothing without its permission
+        SensorListener.start(this)
+        if (missing.isNotEmpty() && firstStart) {
             permissionRequest.launch(missing.toTypedArray())
         }
     }

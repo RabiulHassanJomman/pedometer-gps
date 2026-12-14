@@ -16,6 +16,12 @@
 
 package de.j4velin.pedometer.ui.settings
 
+import de.j4velin.pedometer.gps.Mode
+import de.j4velin.pedometer.gps.GpsService
+import androidx.compose.runtime.remember
+import androidx.compose.material3.Switch
+import android.widget.Toast
+import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -88,6 +94,7 @@ fun SettingsScreen(
     }
 
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        GpsSetting()
         Setting(
             stringResource(R.string.goal), pluralStringResource(R.plurals.goal_summary, state.goal, state.goal)
         ) { dialog = SettingsDialog.GOAL }
@@ -137,6 +144,56 @@ fun SettingsScreen(
         null -> Unit
     }
     state.message?.let { MessageDialog(it, onDismiss = viewModel::dismissMessage) }
+}
+
+/** The switch for GPS tracking, which is on unless turned off here */
+@Composable
+private fun GpsSetting() {
+    val context = LocalContext.current
+    val tracking by GpsService.state.collectAsStateWithLifecycle()
+    var on by remember { mutableStateOf(GpsService.isWanted(context)) }
+    val permission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) {
+        if (GpsService.hasPermission(context)) {
+            GpsService.start(context)
+        } else {
+            Toast.makeText(context, R.string.gps_permission, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    fun set(value: Boolean) {
+        on = value
+        when {
+            !value -> GpsService.stop(context)
+            GpsService.hasPermission(context) -> GpsService.start(context)
+            else -> permission.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                )
+            )
+        }
+    }
+
+    ListItem(
+        headlineContent = { Text(stringResource(R.string.gps_tracking)) },
+        supportingContent = {
+            Text(
+                stringResource(
+                    when {
+                        !on -> R.string.gps_off
+                        !tracking.running -> R.string.gps_not_running
+                        tracking.mode == Mode.VEHICLE -> R.string.gps_vehicle
+                        else -> R.string.gps_walking
+                    }
+                )
+            )
+        },
+        trailingContent = { Switch(on, ::set) },
+        modifier = Modifier.clickable { set(!on) },
+    )
+    HorizontalDivider()
 }
 
 @Composable
