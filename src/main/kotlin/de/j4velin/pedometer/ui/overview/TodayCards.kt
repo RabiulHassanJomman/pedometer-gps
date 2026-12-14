@@ -70,7 +70,13 @@ fun TodayCards(steps: Int) {
         }
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        // directly under the step ring, which it corrects
+        SetStepsButton(steps)
+
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Stat(
                 stringResource(R.string.km_value, meters / 1000),
@@ -110,8 +116,6 @@ fun TodayCards(steps: Int) {
                 }
             }
         }
-
-        SetStepsButton(steps)
 
         Card(Modifier.fillMaxWidth()) {
             Row(
