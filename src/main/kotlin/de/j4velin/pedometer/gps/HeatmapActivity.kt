@@ -17,7 +17,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -68,7 +67,7 @@ class HeatmapActivity : ComponentActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 loaded.first { it }
                 // every update of the tracking service, at most one redraw per second
-                GpsService.state.conflate().collect { state ->
+                GpsService.state.collect { state ->
                     val data = withContext(Dispatchers.IO) { data(state.running) }
                     web.evaluateJavascript("update($data)", null)
                     delay(1000)
