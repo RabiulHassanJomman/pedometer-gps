@@ -17,6 +17,10 @@
       vertical-align: middle; }
   #locate { right: 12px; bottom: 28px; width: 56px; height: 56px; border-radius: 28px;
             font-size: 36px; }
+  #zoom { right: 16px; bottom: 100px; width: 48px; border-radius: 24px; display: flex;
+          flex-direction: column; overflow: hidden; }
+  #zoom button { height: 52px; font-size: 28px; line-height: 1; }
+  #zoom button + button { border-top: 1px solid #ddd; }
   #locate.on { color: #1f4fd8; }
   #note { top: 76px; left: 48px; right: 48px; border-radius: 12px; padding: 8px 12px;
           font-size: 13px; text-align: center; display: none; }
@@ -31,11 +35,15 @@
 <div id="legend" class="card">
   <div><i style="background:#e31a1c"></i>Walking</div><div><i style="background:#1f4fd8"></i>Vehicle</div>
 </div>
+<div id="zoom" class="card">
+  <button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">&minus;</button>
+</div>
 <button id="locate" class="card" aria-label="Follow my position">&#8982;</button>
 <script>/*LEAFLET_JS*/</script>
 <script>
-var data = /*DATA*/{"today":0,"points":[],"here":null,"tracking":false};
-// points are [time in ms, latitude, longitude, 1 for vehicle]; here is [latitude, longitude]
+var data = /*DATA*/{"today":0,"points":[],"here":null,"tracking":false,"walk":null};
+// points are [time in ms, latitude, longitude, 1 for vehicle]; here is [latitude, longitude];
+// walk is [from, to] in ms when the map shows a single walk
 var map = L.map('map', { zoomControl: false }).setView([23.76, 90.43], 13);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
@@ -44,15 +52,18 @@ var lines = L.layerGroup().addTo(map), dot = null, days = 7, follow = false, fit
 
 /** The points of the chosen range, cut where the kind of movement changes or the recording paused */
 function routes() {
-  var from = 0;
-  if (days) {
+  var from = 0, to = Infinity;
+  if (data.walk) {
+    from = data.walk[0];
+    to = data.walk[1];
+  } else if (days) {
     var date = new Date(data.today);
     date.setDate(date.getDate() - (days - 1));
     from = date.getTime();
   }
   var out = [], route = null, last = null;
   data.points.forEach(function (p) {
-    if (p[0] < from) return;
+    if (p[0] < from || p[0] > to) return;
     var joined = last && p[0] - last[0] < 60000 && map.distance([last[1], last[2]], [p[1], p[2]]) < 500;
     if (!joined || p[3] !== last[3]) {
       route = { vehicle: p[3], path: joined ? [[last[1], last[2]]] : [] };
@@ -71,12 +82,14 @@ function draw() {
     // the line reaches to where you are now, not only to the last saved point
     var path = r.path;
     all = all.concat(path);
-    if (data.here && r === shown[shown.length - 1] && map.distance(path[path.length - 1], data.here) < 100) {
+    if (data.here && !data.walk && r === shown[shown.length - 1] && map.distance(path[path.length - 1], data.here) < 100) {
       path = path.concat([data.here]);
     }
-    L.polyline(path, { color: r.vehicle ? '#1f4fd8' : '#e31a1c', weight: 5, opacity: 0.85 }).addTo(lines);
+    // a white edge keeps the line readable on the busy map
+    L.polyline(path, { color: '#fff', weight: 9, opacity: 0.9 }).addTo(lines);
+    L.polyline(path, { color: r.vehicle ? '#1f4fd8' : '#e31a1c', weight: 5, opacity: 1 }).addTo(lines);
   });
-  if (data.here) {
+  if (data.here && !data.walk) {
     if (!dot) {
       dot = L.circleMarker(data.here, {
         radius: 8, color: '#fff', weight: 3, fillColor: '#1f4fd8', fillOpacity: 1
@@ -94,7 +107,7 @@ function draw() {
   } else if (follow && data.here) {
     map.panTo(data.here);
   }
-  var note = !data.tracking ? 'Tracking is off. Start it to record your route.'
+  var note = data.walk ? '' : !data.tracking ? 'Tracking is off. Start it to record your route.'
     : !all.length ? 'Waiting for GPS. Walk a little outdoors.' : '';
   document.getElementById('note').textContent = note;
   document.getElementById('note').style.display = note ? 'block' : 'none';
@@ -102,6 +115,8 @@ function draw() {
     b.className = Number(b.dataset.days) === days ? 'on' : '';
   });
   document.getElementById('locate').className = follow ? 'card on' : 'card';
+  // a single walk has no time ranges to choose from
+  document.getElementById('ranges').style.display = data.walk ? 'none' : 'flex';
 }
 
 /** Called by the app while the map is open */
@@ -118,6 +133,8 @@ document.getElementById('locate').onclick = function () {
   if (data.here) map.setView(data.here, Math.max(map.getZoom(), 17));
   draw();
 };
+document.getElementById('zoomIn').onclick = function () { map.zoomIn(); };
+document.getElementById('zoomOut').onclick = function () { map.zoomOut(); };
 map.on('dragstart', function () { follow = false; draw(); });
 draw();
 </script>

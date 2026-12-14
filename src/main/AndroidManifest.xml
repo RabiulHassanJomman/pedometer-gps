@@ -58,6 +58,14 @@
             android:exported="false"
             android:theme="@style/Theme.Pedometer" />
         <activity
+            android:name=".ui.journal.JournalActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Pedometer" />
+        <activity
+            android:name=".ui.journal.WalkActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Pedometer" />
+        <activity
             android:name=".gps.TrackingActivity"
             android:exported="false"
             android:theme="@style/Theme.Pedometer" />

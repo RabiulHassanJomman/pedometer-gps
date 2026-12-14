@@ -5,6 +5,21 @@
 - Learns your stride from 200 m stretches with a good signal
 - Profile (height, weight, age, sex) and calorie estimate, redesigned home screen
 - Live map of walking and vehicle routes on OpenStreetMap (Leaflet 1.9.4 in assets)
+- Bottom bar with Home, Journal, Map and Profile
+- The journal lists vehicle rides too. A long press on a walk or ride, or the bin on its screen,
+  removes it (with undo) or turns it into the other kind; such corrections teach the vehicle
+  detection the user's own speed and steps-per-distance limits
+- The route records the step counter, so walks recorded from now on show counted steps
+- Walks journal: GPS walks of the last 30 days grouped by day, named by time of day; each walk
+  has its own screen with moving and total time, estimated steps, energy, pace and speed over time
+- Home screen of cards: today's energy, distance and vehicle distance; daily goal over the last
+  7 days; the last walk (tap to see it on the map); steps, distance, energy, walking speed and
+  vehicle distance with a bar per day, and 7 or 30 days in detail
+- Walking speed counts only the time spent moving, and leaves out the start of vehicle rides
+- GPS drift while the phone lies still is no walk: walks must get somewhere for at least half
+  their distance, and route points without a step since the last one are not saved on foot
+- The map shows only walks, rides and the last 5 minutes: drift and deleted sessions leave it
+- Calories include digestion; GPS tracking that was on resumes after an update or a reboot
 - New app id `de.j4velin.pedometer.gps`, installs next to the original
 
 ## Build the APK without a computer setup

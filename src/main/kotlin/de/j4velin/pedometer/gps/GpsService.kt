@@ -37,6 +37,7 @@ class GpsService : Service(), LocationListener, SensorEventListener {
     private lateinit var store: MotionStore
     private val track by lazy { TrackStore(this) }
     private var lastPoint: Location? = null
+    private var lastPointSteps: Int? = null
     private var engine: MotionEngine? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -56,11 +57,14 @@ class GpsService : Service(), LocationListener, SensorEventListener {
             getSystemService(LocationManager::class.java)
                 .requestLocationUpdates(LocationManager.GPS_PROVIDER, 2000L, 0f, this)
         } catch (e: Exception) {
-            // permission revoked, no GPS, or a restart from the background
+            // permission revoked, no GPS, or a restart from the background, which Android may
+            // not allow: then the user can resume it with one tap
+            if (isWanted(this)) showResumeNotification(this)
             stopSelf()
             return START_NOT_STICKY
         }
-        engine = MotionEngine(store.stride, store.samples)
+        getSystemService(NotificationManager::class.java).cancel(RESUME_NOTIFICATION_ID)
+        engine = MotionEngine(store.stride, store.samples, store.limits)
         val sm = getSystemService(SensorManager::class.java)
         sm.getDefaultSensor(Sensor.TYPE_STEP_COUNTER)?.let {
             sm.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL, 0)
@@ -72,6 +76,8 @@ class GpsService : Service(), LocationListener, SensorEventListener {
     override fun onLocationChanged(location: Location) {
         val engine = engine ?: return
         if (!location.hasAccuracy()) return
+        // corrections in the journal change them while tracking runs
+        engine.limits = store.limits
         val delta = engine.onFix(
             Fix(
                 location.elapsedRealtimeNanos / 1_000_000, location.latitude,
@@ -91,8 +97,15 @@ class GpsService : Service(), LocationListener, SensorEventListener {
         if (location.accuracy > 25f) return
         val last = lastPoint
         if (last != null && last.distanceTo(location) < maxOf(8f, location.accuracy / 2)) return
-        track.add(location.time, location.latitude, location.longitude, mode)
+        // on foot without a single step: the GPS drifting while the phone lies still
+        val steps = engine?.steps
+        val before = lastPointSteps
+        if (mode == Mode.WALKING && last != null && steps != null && before != null && steps <= before) {
+            return
+        }
+        track.add(location.time, location.latitude, location.longitude, mode, steps)
         lastPoint = location
+        lastPointSteps = steps
     }
 
     override fun onSensorChanged(event: SensorEvent) {
@@ -150,6 +163,9 @@ class GpsService : Service(), LocationListener, SensorEventListener {
     companion object {
         private const val CHANNEL = "gps"
         private const val NOTIFICATION_ID = 2
+        private const val RESUME_NOTIFICATION_ID = 3
+        private const val PREFS = "gps"
+        private const val WANTED = "on"
         private const val ACTION_STOP = "stop"
         private const val CORRECTION = 30_000L
         val state = MutableStateFlow(TrackingState())
@@ -163,12 +179,62 @@ class GpsService : Service(), LocationListener, SensorEventListener {
             context, Manifest.permission.ACCESS_FINE_LOCATION
         ) == PackageManager.PERMISSION_GRANTED
 
+        /** Whether the user turned tracking on: it should run until they turn it off */
+        fun isWanted(context: Context) =
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(WANTED, false)
+
+        private fun setWanted(context: Context, on: Boolean) {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(WANTED, on)
+                .apply()
+        }
+
         fun start(context: Context) {
+            setWanted(context, true)
             context.startForegroundService(Intent(context, GpsService::class.java))
         }
 
         fun stop(context: Context) {
+            setWanted(context, false)
+            context.getSystemService(NotificationManager::class.java).cancel(RESUME_NOTIFICATION_ID)
             context.stopService(Intent(context, GpsService::class.java))
+        }
+
+        /**
+         * Starts tracking again if the user had it on and it is not running, for example after
+         * an app update or a reboot stopped it
+         */
+        fun resume(context: Context) {
+            if (!isWanted(context) || state.value.running || !hasPermission(context)) return
+            try {
+                context.startForegroundService(Intent(context, GpsService::class.java))
+            } catch (e: Exception) {
+                // Android does not let every app start a service from the background
+                showResumeNotification(context)
+            }
+        }
+
+        private fun showResumeNotification(context: Context) {
+            val manager = context.getSystemService(NotificationManager::class.java)
+            manager.createNotificationChannel(
+                NotificationChannel(
+                    CHANNEL, context.getString(R.string.gps_tracking),
+                    NotificationManager.IMPORTANCE_LOW
+                )
+            )
+            // opening the app resumes tracking, see MainActivity
+            val open = PendingIntent.getActivity(
+                context, RESUME_NOTIFICATION_ID, Intent(context, MainActivity::class.java),
+                PendingIntent.FLAG_IMMUTABLE
+            )
+            manager.notify(
+                RESUME_NOTIFICATION_ID, Notification.Builder(context, CHANNEL)
+                    .setSmallIcon(R.drawable.ic_notification)
+                    .setContentTitle(context.getString(R.string.gps_stopped))
+                    .setContentText(context.getString(R.string.gps_tap_to_resume))
+                    .setContentIntent(open)
+                    .setAutoCancel(true)
+                    .build()
+            )
         }
     }
 }

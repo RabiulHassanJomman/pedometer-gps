@@ -18,3 +18,9 @@ data class Profile(val heightCm: Float, val weightKg: Float, val age: Int, val m
      */
     fun walkingKcal(meters: Double) = 0.5 * weightKg * meters / 1000
 }
+
+/**
+ * Energy used to digest food: about 10% of all the energy burned in a day. With resting and
+ * walking being the other 90%, that is a ninth of their sum.
+ */
+fun digestionKcal(resting: Double, walking: Double) = (resting + walking) / 9

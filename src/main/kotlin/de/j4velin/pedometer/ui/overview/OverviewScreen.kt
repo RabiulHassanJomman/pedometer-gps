@@ -35,7 +35,21 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import de.j4velin.pedometer.gps.GpsService
+import de.j4velin.pedometer.insights.Dashboard
+import de.j4velin.pedometer.insights.DashboardLoader
+import de.j4velin.pedometer.ui.dashboard.DashboardSections
+import de.j4velin.pedometer.ui.dashboard.DashCard
+import de.j4velin.pedometer.ui.dashboard.SummaryRow
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -58,6 +72,7 @@ object OverviewTags {
     const val UNIT = "unit"
     const val AVERAGE = "average"
     const val TOTAL = "total"
+    /** The all-time card, which opens the statistics */
     const val BARS = "bars"
 }
 
@@ -74,13 +89,32 @@ fun OverviewScreen(
     onNoSensor: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
+    var resumes by remember { mutableIntStateOf(0) }
     LifecycleResumeEffect(viewModel) {
         viewModel.resume()
+        resumes++
         onPauseOrDispose { viewModel.pause() }
     }
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val tracking by GpsService.state.collectAsStateWithLifecycle()
+    // read anew when shown, and about every half minute while GPS tracking adds to the route
+    var dashboard by remember { mutableStateOf<Dashboard?>(null) }
+    LaunchedEffect(resumes, tracking.running, tracking.updates / 15, state.goal) {
+        dashboard = withContext(Dispatchers.IO) { DashboardLoader.load(context, 7) }
+    }
+    val days = remember(dashboard, state.stepsToday) {
+        dashboard?.figures(state.stepsToday, System.currentTimeMillis())
+    }
     Overview(state, viewModel::toggleStepsAndDistance, onBarsClick, modifier) {
+        val loaded = dashboard
+        if (loaded != null && days != null) {
+            SummaryRow(days.last(), loaded.metric)
+        }
         TodayCards(state.stepsToday)
+        if (loaded != null && days != null) {
+            DashboardSections(loaded, days, state.stepsToday, onBarsClick)
+        }
     }
 
     if (state.noSensor) {
@@ -118,9 +152,38 @@ private fun Overview(
             )
         }
         cards()
-        AverageAndTotal(state, Modifier)
+        AllTime(state, onBarsClick)
         Spacer(Modifier.height(8.dp))
-        Bars(state, onBarsClick, Modifier.height(160.dp))
+    }
+}
+
+/** The average and total since the app counts, as steps or distance like the ring */
+@Composable
+private fun AllTime(state: OverviewState, onClick: () -> Unit) {
+    Column(Modifier.padding(top = 8.dp)) {
+        DashCard(
+            stringResource(R.string.all_time_title), state.unit,
+            Modifier.testTag(OverviewTags.BARS), onClick
+        ) {
+            Row(Modifier.fillMaxWidth()) {
+                Figure(state.average, stringResource(R.string.average), OverviewTags.AVERAGE, Modifier.weight(1f))
+                Figure(state.total, stringResource(R.string.total), OverviewTags.TOTAL, Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
+private fun Figure(value: String, label: String, tag: String, modifier: Modifier) {
+    Column(modifier) {
+        Text(
+            value, Modifier.testTag(tag), fontSize = 20.sp, fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary
+        )
+        Text(
+            label, style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 
@@ -140,35 +203,6 @@ private fun Ring(state: OverviewState, onClick: () -> Unit, modifier: Modifier) 
             )
         }
     }
-}
-
-@Composable
-private fun AverageAndTotal(state: OverviewState, modifier: Modifier) {
-    Row(modifier.fillMaxWidth()) {
-        Figure(state.average, stringResource(R.string.average), OverviewTags.AVERAGE, Modifier.weight(1f))
-        Figure(state.total, stringResource(R.string.total), OverviewTags.TOTAL, Modifier.weight(1f))
-    }
-}
-
-@Composable
-private fun Figure(value: String, label: String, tag: String, modifier: Modifier) {
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            value, Modifier.testTag(tag), fontSize = 20.sp, fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
-
-/** The last week; hidden while there are no days with steps yet */
-@Composable
-private fun Bars(state: OverviewState, onClick: () -> Unit, modifier: Modifier) {
-    if (state.bars.isEmpty()) return
-    WeekBars(
-        state.bars,
-        modifier.fillMaxWidth().clickable(onClick = onClick).testTag(OverviewTags.BARS)
-    )
 }
 
 private val previewState = OverviewState(

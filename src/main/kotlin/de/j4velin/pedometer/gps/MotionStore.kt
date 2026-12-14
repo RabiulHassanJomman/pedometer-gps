@@ -37,5 +37,18 @@ class MotionStore(context: Context) {
         prefs.edit { putFloat("learned", size).putInt("samples", samples) }
     }
 
+    /** The vehicle detection's limits, as the user's corrections taught them */
+    var limits: Limits
+        get() = Limits(
+            prefs.getFloat("vehicle_speed", Limits.DEFAULT_SPEED.toFloat()).toDouble(),
+            prefs.getFloat("vehicle_per_stride", Limits.DEFAULT_PER_STRIDE.toFloat()).toDouble(),
+            prefs.getInt("corrections", 0),
+        )
+        set(value) = prefs.edit {
+            putFloat("vehicle_speed", value.vehicleSpeed.toFloat())
+            putFloat("vehicle_per_stride", value.perStride.toFloat())
+            putInt("corrections", value.corrections)
+        }
+
     private val perMeter: Double get() = if (settings.stepUnit == "cm") 100.0 else 3.28084
 }

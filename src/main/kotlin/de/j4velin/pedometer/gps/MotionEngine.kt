@@ -28,7 +28,7 @@ data class Delta(val walk: Double = 0.0, val vehicle: Double = 0.0, val discard:
  * @param stride step length in m
  * @param samples how many calibration walks [stride] is based on
  */
-class MotionEngine(stride: Double, samples: Int = 0) {
+class MotionEngine(stride: Double, samples: Int = 0, var limits: Limits = Limits()) {
 
     var stride = stride
         private set
@@ -47,6 +47,9 @@ class MotionEngine(stride: Double, samples: Int = 0) {
     private var lastSteps: Int? = null
     private var calMeters = 0.0
     private var calSteps = 0
+
+    /** The step counter's last total, if it reported one */
+    val steps: Int? get() = lastSteps
 
     /** The step counter reports [total] steps since boot */
     fun onSteps(time: Long, total: Int): Delta {
@@ -115,7 +118,9 @@ class MotionEngine(stride: Double, samples: Int = 0) {
         val perStep = d / max(s, 1)
 
         if (mode == Mode.WALKING) {
-            if (t >= MIN_EVIDENCE && d >= 30 && speed > VEHICLE_SPEED && perStep > 3.5 * stride) {
+            if (t >= MIN_EVIDENCE && d >= 30 && speed > limits.vehicleSpeed &&
+                perStep > limits.perStride * stride
+            ) {
                 // the window was the start of the ride: correct what was counted as walking
                 val wrong = window.sumOf { it.walked }
                 delta += Delta(walk = -wrong, vehicle = d - (delta.vehicle), discard = s)
@@ -125,7 +130,9 @@ class MotionEngine(stride: Double, samples: Int = 0) {
             } else {
                 calibrate(fix, meters, stepped, speed)
             }
-        } else if (s >= 15 && d >= 8 && perStep < 2.3 * stride && speed < MAX_WALK_SPEED) {
+        } else if (s >= 15 && d >= 8 && perStep < limits.walkPerStride * stride &&
+            speed < limits.walkSpeed
+        ) {
             delta += Delta(walk = d, vehicle = -d, discard = -s)
             leaveVehicle()
         }
@@ -170,8 +177,6 @@ class MotionEngine(stride: Double, samples: Int = 0) {
         private const val CALIBRATION_DISTANCE = 200.0
         private const val MIN_MOVE = 8.0
         private const val MAX_SPEED = 70.0
-        private const val VEHICLE_SPEED = 1.8
-        private const val MAX_WALK_SPEED = 3.0
         private const val WINDOW = 30_000L
         private const val MAX_SEGMENT = 15_000L
         private const val MIN_EVIDENCE = 12.0

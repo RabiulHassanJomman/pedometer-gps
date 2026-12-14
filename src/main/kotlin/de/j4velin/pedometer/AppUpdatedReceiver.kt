@@ -19,6 +19,7 @@ package de.j4velin.pedometer
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import de.j4velin.pedometer.gps.GpsService
 
 class AppUpdatedReceiver : BroadcastReceiver() {
 
@@ -28,6 +29,8 @@ class AppUpdatedReceiver : BroadcastReceiver() {
         PedometerApp.get(context).accounting.onAppUpdated(BootReceiver.getBootCount(context))
         STALE_PREFERENCES.forEach { context.deleteSharedPreferences(it) }
         SensorListener.start(context)
+        // the update stopped GPS tracking if it was on
+        GpsService.resume(context)
     }
 
     private companion object {

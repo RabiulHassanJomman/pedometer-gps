@@ -20,6 +20,13 @@ class CaloriesTest {
     }
 
     @Test
+    fun digestionIsATenthOfTheTotal() {
+        val digestion = digestionKcal(900.0, 90.0)
+        assertEquals(110.0, digestion, 0.01)
+        assertEquals(0.1, digestion / (900.0 + 90.0 + digestion), 1e-9)
+    }
+
+    @Test
     fun incompleteProfile() {
         assertFalse(Profile(0f, 70f, 22, true).isValid)
     }

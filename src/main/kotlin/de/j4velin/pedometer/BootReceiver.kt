@@ -20,6 +20,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
+import de.j4velin.pedometer.gps.GpsService
 
 class BootReceiver : BroadcastReceiver() {
 
@@ -28,6 +29,7 @@ class BootReceiver : BroadcastReceiver() {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
         PedometerApp.get(context).accounting.onBootCompleted(getBootCount(context))
         SensorListener.start(context)
+        GpsService.resume(context)
     }
 
     companion object {

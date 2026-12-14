@@ -36,6 +36,8 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -62,8 +64,11 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import de.j4velin.pedometer.PedometerApp
 import de.j4velin.pedometer.R
+import de.j4velin.pedometer.ui.journal.JournalScreen
+import de.j4velin.pedometer.gps.GpsService
 import de.j4velin.pedometer.SensorListener
-import de.j4velin.pedometer.gps.ProfileActivity
+import de.j4velin.pedometer.gps.ProfileForm
+import de.j4velin.pedometer.gps.RouteMap
 import de.j4velin.pedometer.gps.TrackingActivity
 import de.j4velin.pedometer.ui.dialogs.AboutDialog
 import de.j4velin.pedometer.ui.dialogs.SplitDialog
@@ -112,6 +117,12 @@ class MainActivity : ComponentActivity() {
         app.games.start(this)
     }
 
+    override fun onResume() {
+        super.onResume()
+        // in case an update or a reboot stopped GPS tracking and Android didn't let it restart
+        GpsService.resume(this)
+    }
+
     /**
      * Requests the runtime permissions the step counter service needs, or starts the service if
      * they are granted. The permissions are only requested when the activity is created for the
@@ -141,13 +152,14 @@ class MainActivity : ComponentActivity() {
     private fun MainScreen() {
         val navController = rememberNavController()
         val entry by navController.currentBackStackEntryAsState()
-        val onSettings = entry?.destination?.route == SETTINGS
+        val route = entry?.destination?.route
+        val onSettings = route == SETTINGS
+        val tab = Tab.entries.firstOrNull { it.route == route }
         val games by app.games.state.collectAsStateWithLifecycle()
         var dialog by rememberSaveable { mutableStateOf<MainDialog?>(null) }
 
         fun onMenuEntry(menuEntry: MenuEntry) {
             when (menuEntry) {
-                MenuEntry.PROFILE -> startActivity(Intent(this, ProfileActivity::class.java))
                 MenuEntry.GPS -> startActivity(Intent(this, TrackingActivity::class.java))
                 MenuEntry.SETTINGS -> navController.navigate(SETTINGS) { launchSingleTop = true }
                 MenuEntry.ACHIEVEMENTS, MenuEntry.LEADERBOARD -> when {
@@ -171,7 +183,15 @@ class MainActivity : ComponentActivity() {
             topBar = {
                 TopAppBar(
                     title = {
-                        Text(stringResource(if (onSettings) R.string.settings else R.string.app_name))
+                        Text(
+                            stringResource(
+                                when {
+                                    onSettings -> R.string.settings
+                                    tab == null || tab == Tab.HOME -> R.string.app_name
+                                    else -> tab.title
+                                }
+                            )
+                        )
                     },
                     navigationIcon = {
                         if (onSettings) {
@@ -190,6 +210,25 @@ class MainActivity : ComponentActivity() {
                     },
                 )
             },
+            bottomBar = {
+                if (!onSettings) NavigationBar {
+                    Tab.entries.forEach { t ->
+                        NavigationBarItem(
+                            selected = t == (tab ?: Tab.HOME),
+                            onClick = {
+                                navController.navigate(t.route) {
+                                    popUpTo(OVERVIEW) { saveState = true }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
+                            icon = { Icon(painterResource(t.icon), null) },
+                            label = { Text(stringResource(t.title)) },
+                            modifier = Modifier.testTag(t.route),
+                        )
+                    }
+                }
+            },
         ) { padding ->
             NavHost(navController, startDestination = OVERVIEW, Modifier.padding(padding)) {
                 composable(OVERVIEW) {
@@ -198,6 +237,13 @@ class MainActivity : ComponentActivity() {
                         onBarsClick = { dialog = MainDialog.STATISTICS },
                         onNoSensor = { finish() },
                     )
+                }
+                composable(JOURNAL) { JournalScreen() }
+                composable(MAP) { RouteMap() }
+                composable(PROFILE) {
+                    ProfileForm(title = false) {
+                        Toast.makeText(this@MainActivity, R.string.profile_saved, Toast.LENGTH_SHORT).show()
+                    }
                 }
                 composable(SETTINGS) {
                     SettingsScreen(
@@ -255,6 +301,14 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** The bottom bar, in order */
+    enum class Tab(val route: String, @param:StringRes val title: Int, val icon: Int) {
+        HOME(OVERVIEW, R.string.home, R.drawable.ic_home),
+        JOURNAL_TAB(JOURNAL, R.string.journal, R.drawable.ic_journal),
+        MAP_TAB(MAP, R.string.map, R.drawable.ic_map),
+        PROFILE_TAB(PROFILE, R.string.profile, R.drawable.ic_person),
+    }
+
     private enum class MainDialog { STATISTICS, SPLIT, ABOUT, SIGN_IN_NECESSARY }
 
     /**
@@ -264,7 +318,6 @@ class MainActivity : ComponentActivity() {
      * @param games only in builds with Play Games
      */
     enum class MenuEntry(@param:StringRes val title: Int, val onSettings: Boolean, val games: Boolean) {
-        PROFILE(R.string.profile, onSettings = false, games = false),
         GPS(R.string.distance_history, onSettings = false, games = false),
         SETTINGS(R.string.settings, onSettings = false, games = false),
         ACHIEVEMENTS(R.string.achievements, onSettings = true, games = true),
@@ -276,7 +329,10 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         const val MENU_TAG = "menu"
-        private const val OVERVIEW = "overview"
+        const val OVERVIEW = "overview"
+        const val JOURNAL = "journal"
+        const val MAP = "map"
+        const val PROFILE = "profile"
         private const val SETTINGS = "settings"
     }
 }
