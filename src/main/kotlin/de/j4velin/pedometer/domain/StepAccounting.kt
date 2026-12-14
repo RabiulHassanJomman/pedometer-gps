@@ -192,6 +192,12 @@ class StepAccounting(
         refresh()
     }
 
+    /** Makes today's count [steps]. Does nothing until today has its entry. */
+    fun setTodaySteps(steps: Int) {
+        val current = refresh().steps ?: return
+        discardSteps(current - steps)
+    }
+
     /**
      * Starts [day] at [stepsSinceBoot]: the steps since the last save go to the day before -
      * unless the data was just restored from a backup, where they belong to no day.

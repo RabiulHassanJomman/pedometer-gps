@@ -3,6 +3,13 @@ package de.j4velin.pedometer.ui.overview
 import android.Manifest
 import android.content.Intent
 import android.widget.Toast
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -104,6 +111,8 @@ fun TodayCards(steps: Int) {
             }
         }
 
+        SetStepsButton(steps)
+
         Card(Modifier.fillMaxWidth()) {
             Row(
                 Modifier.padding(16.dp),
@@ -140,6 +149,40 @@ fun TodayCards(steps: Int) {
             }
         }
     }
+}
+
+/** Corrects today's count, for steps taken before the app counted them */
+@Composable
+private fun SetStepsButton(steps: Int) {
+    val accounting = PedometerApp.get(LocalContext.current).accounting
+    var input by rememberSaveable { mutableStateOf<String?>(null) }
+    TextButton(onClick = { input = steps.toString() }) {
+        Text(stringResource(R.string.set_today_steps))
+    }
+    val text = input ?: return
+    val target = text.toIntOrNull()?.takeIf { it in 0..199_999 }
+    AlertDialog(
+        onDismissRequest = { input = null },
+        title = { Text(stringResource(R.string.set_today_steps)) },
+        text = {
+            OutlinedTextField(
+                text, { input = it }, singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            )
+        },
+        confirmButton = {
+            TextButton(
+                enabled = target != null,
+                onClick = {
+                    target?.let { accounting.setTodaySteps(it) }
+                    input = null
+                },
+            ) { Text(stringResource(android.R.string.ok)) }
+        },
+        dismissButton = {
+            TextButton(onClick = { input = null }) { Text(stringResource(android.R.string.cancel)) }
+        },
+    )
 }
 
 @Composable
