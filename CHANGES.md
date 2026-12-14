@@ -3,6 +3,7 @@
 - GPS tracking (menu > GPS tracking): walking distance, separate vehicle distance, 7 day view
 - Vehicle detection from GPS speed and steps; vehicle bumps are taken out of the step count
 - Learns your stride from 200 m stretches with a good signal
+- Profile (height, weight, age, sex) and calorie estimate, redesigned home screen
 - New app id `de.j4velin.pedometer.gps`, installs next to the original
 
 ## Build the APK without a computer setup

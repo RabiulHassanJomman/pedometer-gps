@@ -25,6 +25,7 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import de.j4velin.pedometer.PedometerApp
 import de.j4velin.pedometer.R
+import de.j4velin.pedometer.ui.MainActivity
 import kotlinx.coroutines.flow.MutableStateFlow
 
 data class TrackingState(val running: Boolean = false, val mode: Mode = Mode.WALKING, val updates: Long = 0)
@@ -104,7 +105,7 @@ class GpsService : Service(), LocationListener, SensorEventListener {
             .setContentTitle(getString(R.string.gps_tracking))
             .setContentIntent(
                 PendingIntent.getActivity(
-                    this, 10, Intent(this, TrackingActivity::class.java), PendingIntent.FLAG_IMMUTABLE
+                    this, 10, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
                 )
             )
             .setOngoing(true)

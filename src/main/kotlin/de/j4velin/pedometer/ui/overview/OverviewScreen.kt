@@ -23,6 +23,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -36,7 +38,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -78,7 +79,9 @@ fun OverviewScreen(
         onPauseOrDispose { viewModel.pause() }
     }
     val state by viewModel.state.collectAsStateWithLifecycle()
-    Overview(state, viewModel::toggleStepsAndDistance, onBarsClick, modifier)
+    Overview(state, viewModel::toggleStepsAndDistance, onBarsClick, modifier) {
+        TodayCards(state.stepsToday)
+    }
 
     if (state.noSensor) {
         AlertDialog(
@@ -98,26 +101,26 @@ private fun Overview(
     onRingClick: () -> Unit,
     onBarsClick: () -> Unit,
     modifier: Modifier = Modifier,
+    cards: @Composable () -> Unit = {},
 ) {
-    val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
-    if (landscape) {
-        Row(modifier.fillMaxSize().padding(5.dp)) {
-            Ring(state, onRingClick, Modifier.padding(top = 10.dp).size(200.dp))
-            Column(Modifier.weight(1f).fillMaxSize()) {
-                AverageAndTotal(state, Modifier.padding(top = 10.dp))
-                Bars(state, onBarsClick, Modifier.weight(1f))
-            }
-        }
-    } else {
-        Column(modifier.fillMaxSize().padding(5.dp)) {
-            Ring(
-                state, onRingClick,
-                Modifier.padding(top = 10.dp).size(200.dp).align(Alignment.CenterHorizontally)
+    Column(
+        modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Ring(state, onRingClick, Modifier.size(220.dp).align(Alignment.CenterHorizontally))
+        if (state.goal > 0) {
+            Text(
+                stringResource(
+                    R.string.goal_progress, state.stepsToday * 100 / state.goal, state.goal
+                ),
+                Modifier.align(Alignment.CenterHorizontally),
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            AverageAndTotal(state, Modifier.padding(top = 20.dp))
-            Spacer(Modifier.height(50.dp))
-            Bars(state, onBarsClick, Modifier.height(150.dp))
         }
+        cards()
+        AverageAndTotal(state, Modifier)
+        Spacer(Modifier.height(8.dp))
+        Bars(state, onBarsClick, Modifier.height(160.dp))
     }
 }
 

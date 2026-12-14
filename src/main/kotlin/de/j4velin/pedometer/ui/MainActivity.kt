@@ -63,6 +63,7 @@ import androidx.navigation.compose.rememberNavController
 import de.j4velin.pedometer.PedometerApp
 import de.j4velin.pedometer.R
 import de.j4velin.pedometer.SensorListener
+import de.j4velin.pedometer.gps.ProfileActivity
 import de.j4velin.pedometer.gps.TrackingActivity
 import de.j4velin.pedometer.ui.dialogs.AboutDialog
 import de.j4velin.pedometer.ui.dialogs.SplitDialog
@@ -146,6 +147,7 @@ class MainActivity : ComponentActivity() {
 
         fun onMenuEntry(menuEntry: MenuEntry) {
             when (menuEntry) {
+                MenuEntry.PROFILE -> startActivity(Intent(this, ProfileActivity::class.java))
                 MenuEntry.GPS -> startActivity(Intent(this, TrackingActivity::class.java))
                 MenuEntry.SETTINGS -> navController.navigate(SETTINGS) { launchSingleTop = true }
                 MenuEntry.ACHIEVEMENTS, MenuEntry.LEADERBOARD -> when {
@@ -262,7 +264,8 @@ class MainActivity : ComponentActivity() {
      * @param games only in builds with Play Games
      */
     enum class MenuEntry(@param:StringRes val title: Int, val onSettings: Boolean, val games: Boolean) {
-        GPS(R.string.gps_tracking, onSettings = false, games = false),
+        PROFILE(R.string.profile, onSettings = false, games = false),
+        GPS(R.string.distance_history, onSettings = false, games = false),
         SETTINGS(R.string.settings, onSettings = false, games = false),
         ACHIEVEMENTS(R.string.achievements, onSettings = true, games = true),
         LEADERBOARD(R.string.leaderboard, onSettings = true, games = true),

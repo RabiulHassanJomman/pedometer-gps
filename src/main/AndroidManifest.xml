@@ -48,6 +48,10 @@
             android:name=".gps.GpsService"
             android:foregroundServiceType="location" />
         <activity
+            android:name=".gps.ProfileActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Pedometer" />
+        <activity
             android:name=".gps.TrackingActivity"
             android:exported="false"
             android:theme="@style/Theme.Pedometer" />

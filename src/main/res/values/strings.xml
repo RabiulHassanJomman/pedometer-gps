@@ -80,5 +80,24 @@
     <string name="gps_stop">Stop tracking</string>
     <string name="gps_permission">Allow precise location to use GPS tracking</string>
     <string name="gps_stride">Stride: %1$.0f cm (learned from %2$d walks)</string>
-    <string name="gps_day">%1$s: walked %2$.2f km, vehicle %3$.2f km</string>
+    <string name="gps_day">Walked %1$.2f km, vehicle %2$.2f km</string>
+    <string name="profile">My profile</string>
+    <string name="height_feet">Height (feet)</string>
+    <string name="height_inches">inches</string>
+    <string name="weight_kg">Weight (kg)</string>
+    <string name="age">Age (years)</string>
+    <string name="male">Male</string>
+    <string name="female">Female</string>
+    <string name="save">Save</string>
+    <string name="profile_note">Calories are estimates. Walking uses your weight and distance; resting burn uses height, weight, age and sex.</string>
+    <string name="profile_prompt">Add your height, weight, age and sex to see calories</string>
+    <string name="distance_history">Distance history</string>
+    <string name="distance">Distance</string>
+    <string name="burned_walking">Walking kcal</string>
+    <string name="vehicle">Vehicle</string>
+    <string name="km_value">%1$.2f km</string>
+    <string name="kcal_value">%1$.0f</string>
+    <string name="total_burned">%1$.0f kcal burned today</string>
+    <string name="burned_parts">Resting %1$.0f + walking %2$.0f. Tap to edit profile.</string>
+    <string name="goal_progress">%1$d%% of %2$d steps</string>
 </resources>

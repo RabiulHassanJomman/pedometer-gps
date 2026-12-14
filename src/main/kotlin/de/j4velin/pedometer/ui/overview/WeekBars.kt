@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.semantics.contentDescription
@@ -61,7 +62,7 @@ fun WeekBars(bars: List<Bar>, modifier: Modifier = Modifier) {
             val center = left + barWidth / 2
             val height = chartHeight * bar.value / max
             val top = valueHeight + chartHeight - height
-            drawRect(bar.color, Offset(left, top), Size(barWidth, height))
+            drawRoundRect(bar.color, Offset(left, top), Size(barWidth, height), CornerRadius(6.dp.toPx()))
 
             val value = measurer.measure(bar.text, textStyle)
             drawText(value, topLeft = Offset(center - value.size.width / 2, top - value.size.height))

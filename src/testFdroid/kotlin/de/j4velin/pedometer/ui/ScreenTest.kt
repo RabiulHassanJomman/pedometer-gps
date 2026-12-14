@@ -15,6 +15,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.lifecycle.ViewModelProvider
 import de.j4velin.pedometer.R
 import de.j4velin.pedometer.testing.StepsTest
@@ -105,7 +106,7 @@ abstract class ScreenTest : StepsTest() {
 
         /** Taps the week chart, which opens the statistics */
         fun openStatistics() {
-            compose.onNodeWithTag(OverviewTags.BARS).performClick()
+            compose.onNodeWithTag(OverviewTags.BARS).performScrollTo().performClick()
             idle()
         }
 
