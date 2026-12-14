@@ -138,7 +138,7 @@ abstract class ScreenTest : StepsTest() {
         fun documentPicked(requestCode: Int, file: File) {
             viewModel.dismissMessage()
             val title = if (requestCode == 1) R.string.export_title else R.string.import_title
-            compose.onNodeWithText(context.getString(title)).performClick()
+            compose.onNodeWithText(context.getString(title)).performScrollTo().performClick()
             idle()
             val picker = shadowOf(activity).nextStartedActivityForResult
             shadowOf(activity).receiveResult(

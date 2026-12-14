@@ -1,5 +1,9 @@
 # Pedometer GPS: changes to j4velin/Pedometer (Apache 2.0)
 
+- GPS tracking is on by default; its switch moved to Settings
+- GPS positions only count with steps, or at vehicle speed, so drift draws nothing
+- Removed the map button on the home screen: the Map tab updates live
+
 - GPS tracking (menu > GPS tracking): walking distance, separate vehicle distance, 7 day view
 - Vehicle detection from GPS speed and steps; vehicle bumps are taken out of the step count
 - Learns your stride from 200 m stretches with a good signal
