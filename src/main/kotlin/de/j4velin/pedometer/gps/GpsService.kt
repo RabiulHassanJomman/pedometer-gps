@@ -78,6 +78,7 @@ class GpsService : Service(), LocationListener, SensorEventListener {
                 location.longitude, location.accuracy
             )
         )
+        if (location.accuracy <= 25f) here = location
         record(location, engine.mode, delta)
         apply(delta)
     }
@@ -140,6 +141,7 @@ class GpsService : Service(), LocationListener, SensorEventListener {
         getSystemService(SensorManager::class.java).unregisterListener(this)
         engine = null
         lastPoint = null
+        here = null
         track.close()
         state.value = TrackingState()
         super.onDestroy()
@@ -151,6 +153,11 @@ class GpsService : Service(), LocationListener, SensorEventListener {
         private const val ACTION_STOP = "stop"
         private const val CORRECTION = 30_000L
         val state = MutableStateFlow(TrackingState())
+
+        /** The latest good position while tracking, for the map */
+        @Volatile
+        var here: Location? = null
+            private set
 
         fun hasPermission(context: Context) = ContextCompat.checkSelfPermission(
             context, Manifest.permission.ACCESS_FINE_LOCATION

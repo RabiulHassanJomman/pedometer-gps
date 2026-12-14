@@ -101,5 +101,5 @@
     <string name="burned_parts">Resting %1$.0f + walking %2$.0f. Tap to edit profile.</string>
     <string name="goal_progress">%1$d%% of %2$,d steps</string>
     <string name="set_today_steps">Set today\'s steps</string>
-    <string name="heatmap">Walking and vehicle heatmap</string>
+    <string name="heatmap">Walking and vehicle map</string>
 </resources>

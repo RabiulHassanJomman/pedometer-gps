@@ -6,97 +6,120 @@
 <style>/*LEAFLET_CSS*/</style>
 <style>
   html, body, #map { height: 100%; margin: 0; font-family: sans-serif; }
-  .panel { position: absolute; left: 8px; right: 8px; z-index: 1000; display: flex; gap: 8px;
-           justify-content: center; }
-  #ranges { top: 8px; left: 56px; }
-  #legend { bottom: 24px; font-size: 13px; }
-  #legend span, button { background: #fff; color: #222; border: 0; border-radius: 16px;
-           padding: 8px 14px; box-shadow: 0 1px 4px #0005; }
-  button.on { background: #526526; color: #fff; }
-  i { display: inline-block; width: 10px; height: 10px; border-radius: 5px; margin-right: 6px; }
-  #empty { position: absolute; top: 45%; left: 32px; right: 32px; z-index: 1000; display: none;
-           background: #fff; border-radius: 12px; padding: 16px; text-align: center; }
+  button { border: 0; background: none; color: #222; font-size: 15px; }
+  .card { position: absolute; z-index: 1000; background: #fff; box-shadow: 0 2px 8px #0004; }
+  #ranges { top: 12px; left: 12px; right: 12px; display: flex; padding: 4px; border-radius: 28px; }
+  #ranges button { flex: 1; height: 44px; border-radius: 22px; }
+  #ranges button.on { background: #526526; color: #fff; font-weight: bold; }
+  #legend { left: 12px; bottom: 28px; border-radius: 16px; padding: 12px 16px; font-size: 14px;
+            line-height: 24px; }
+  i { display: inline-block; width: 22px; height: 5px; border-radius: 3px; margin-right: 8px;
+      vertical-align: middle; }
+  #locate { right: 12px; bottom: 28px; width: 56px; height: 56px; border-radius: 28px;
+            font-size: 36px; }
+  #locate.on { color: #1f4fd8; }
+  #note { top: 76px; left: 48px; right: 48px; border-radius: 12px; padding: 8px 12px;
+          font-size: 13px; text-align: center; display: none; }
 </style>
 </head>
 <body>
 <div id="map"></div>
-<div id="ranges" class="panel">
+<div id="ranges" class="card">
   <button data-days="1">Today</button><button data-days="7">7 days</button><button data-days="0">All</button>
 </div>
-<div id="legend" class="panel">
-  <span><i style="background:#e31a1c"></i>Walking</span><span><i style="background:#1f4fd8"></i>Vehicle</span>
+<div id="note" class="card"></div>
+<div id="legend" class="card">
+  <div><i style="background:#e31a1c"></i>Walking</div><div><i style="background:#1f4fd8"></i>Vehicle</div>
 </div>
-<div id="empty">No route recorded yet. Start GPS tracking and go for a walk.</div>
+<button id="locate" class="card" aria-label="Follow my position">&#8982;</button>
 <script>/*LEAFLET_JS*/</script>
-<script>/*HEAT_JS*/</script>
 <script>
-var data = /*DATA*/{"today":0,"points":[]};
-// points are [time in ms, latitude, longitude, 1 for vehicle]
-var map = L.map('map', { zoomControl: true }).setView([22.4625, 91.9710], 14);
+var data = /*DATA*/{"today":0,"points":[],"here":null,"tracking":false};
+// points are [time in ms, latitude, longitude, 1 for vehicle]; here is [latitude, longitude]
+var map = L.map('map', { zoomControl: false }).setView([23.76, 90.43], 13);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
 }).addTo(map);
-var layers = [];
+var lines = L.layerGroup().addTo(map), dot = null, days = 7, follow = false, fitted = false;
 
-// Colour depends on the number of visits, not on the zoom: one visit is light, three are darkest
-function scale() {
-  var metersPerPixel = 156543 * Math.cos(map.getCenter().lat * Math.PI / 180) / Math.pow(2, map.getZoom());
-  // the layer adds up the points (one every 8 m) in cells of 9 pixels
-  var options = { max: 3 * Math.max(1, 9 * metersPerPixel / 8), maxZoom: map.getZoom() };
-  layers.forEach(function (l) { l.setOptions(options); });
-}
-map.on('zoomend', scale);
-
-// fills the space between neighbouring points, so that a route is a line rather than dots
-function dense(points, vehicle) {
-  var out = [], last = null;
-  points.forEach(function (p) {
-    if (p[3] !== vehicle) { last = null; return; }
-    if (last && p[0] - last[0] < 60000) {
-      var meters = map.distance([last[1], last[2]], [p[1], p[2]]);
-      var steps = meters < 500 ? Math.floor(meters / 8) : 0;
-      for (var i = 1; i < steps; i++) {
-        out.push([last[1] + (p[1] - last[1]) * i / steps, last[2] + (p[2] - last[2]) * i / steps, 1]);
-      }
-    }
-    out.push([p[1], p[2], 1]);
-    last = p;
-  });
-  return out;
-}
-
-function show(days) {
+/** The points of the chosen range, cut where the kind of movement changes or the recording paused */
+function routes() {
   var from = 0;
   if (days) {
     var date = new Date(data.today);
     date.setDate(date.getDate() - (days - 1));
     from = date.getTime();
   }
-  var points = data.points.filter(function (p) { return p[0] >= from; });
-  layers.forEach(function (l) { map.removeLayer(l); });
-  layers = [
-    { vehicle: 0, gradient: { 0.3: '#fdae61', 0.6: '#f46d43', 1: '#b10026' } },
-    { vehicle: 1, gradient: { 0.3: '#74add1', 0.6: '#1f78d8', 1: '#0a1f8f' } }
-  ].map(function (kind) {
-    // one visit is clearly visible, repeated visits get darker
-    return L.heatLayer(dense(points, kind.vehicle), {
-      radius: 9, blur: 7, minOpacity: 0.45, gradient: kind.gradient
-    }).addTo(map);
+  var out = [], route = null, last = null;
+  data.points.forEach(function (p) {
+    if (p[0] < from) return;
+    var joined = last && p[0] - last[0] < 60000 && map.distance([last[1], last[2]], [p[1], p[2]]) < 500;
+    if (!joined || p[3] !== last[3]) {
+      route = { vehicle: p[3], path: joined ? [[last[1], last[2]]] : [] };
+      out.push(route);
+    }
+    route.path.push([p[1], p[2]]);
+    last = p;
   });
-  document.getElementById('empty').style.display = points.length ? 'none' : 'block';
-  if (points.length) {
-    map.fitBounds(points.map(function (p) { return [p[1], p[2]]; }), { padding: [32, 32], maxZoom: 17 });
-  }
-  if (points.length) scale();
-  document.querySelectorAll('button').forEach(function (b) {
-    b.className = Number(b.dataset.days) === days ? 'on' : '';
-  });
+  return out;
 }
 
-document.querySelectorAll('button').forEach(function (b) {
-  b.onclick = function () { show(Number(b.dataset.days)); };
+function draw() {
+  lines.clearLayers();
+  var all = [], shown = routes();
+  shown.forEach(function (r) {
+    // the line reaches to where you are now, not only to the last saved point
+    var path = r.path;
+    all = all.concat(path);
+    if (data.here && r === shown[shown.length - 1] && map.distance(path[path.length - 1], data.here) < 100) {
+      path = path.concat([data.here]);
+    }
+    L.polyline(path, { color: r.vehicle ? '#1f4fd8' : '#e31a1c', weight: 5, opacity: 0.85 }).addTo(lines);
+  });
+  if (data.here) {
+    if (!dot) {
+      dot = L.circleMarker(data.here, {
+        radius: 8, color: '#fff', weight: 3, fillColor: '#1f4fd8', fillOpacity: 1
+      }).addTo(map);
+    }
+    dot.setLatLng(data.here);
+  } else if (dot) {
+    map.removeLayer(dot);
+    dot = null;
+  }
+  // fit the routes once; later updates must not undo the user's zooming
+  if (!fitted && (all.length || data.here)) {
+    map.fitBounds(all.length ? all : [data.here], { padding: [48, 48], maxZoom: 17 });
+    fitted = true;
+  } else if (follow && data.here) {
+    map.panTo(data.here);
+  }
+  var note = !data.tracking ? 'Tracking is off. Start it to record your route.'
+    : !all.length ? 'Waiting for GPS. Walk a little outdoors.' : '';
+  document.getElementById('note').textContent = note;
+  document.getElementById('note').style.display = note ? 'block' : 'none';
+  document.querySelectorAll('#ranges button').forEach(function (b) {
+    b.className = Number(b.dataset.days) === days ? 'on' : '';
+  });
+  document.getElementById('locate').className = follow ? 'card on' : 'card';
+}
+
+/** Called by the app while the map is open */
+function update(next) {
+  data = next;
+  draw();
+}
+
+document.querySelectorAll('#ranges button').forEach(function (b) {
+  b.onclick = function () { days = Number(b.dataset.days); fitted = false; follow = false; draw(); };
 });
-show(7);
+document.getElementById('locate').onclick = function () {
+  follow = true;
+  if (data.here) map.setView(data.here, Math.max(map.getZoom(), 17));
+  draw();
+};
+map.on('dragstart', function () { follow = false; draw(); });
+draw();
 </script>
 </body>
 </html>
