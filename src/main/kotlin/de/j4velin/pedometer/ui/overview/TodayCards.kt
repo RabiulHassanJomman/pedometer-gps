@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,6 +38,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.j4velin.pedometer.PedometerApp
 import de.j4velin.pedometer.R
 import de.j4velin.pedometer.gps.GpsService
+import de.j4velin.pedometer.gps.HeatmapActivity
 import de.j4velin.pedometer.gps.Mode
 import de.j4velin.pedometer.gps.MotionStore
 import de.j4velin.pedometer.gps.ProfileActivity
@@ -152,6 +154,11 @@ fun TodayCards(steps: Int) {
                 }
             }
         }
+
+        OutlinedButton(
+            onClick = { context.startActivity(Intent(context, HeatmapActivity::class.java)) },
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text(stringResource(R.string.heatmap)) }
     }
 }
 

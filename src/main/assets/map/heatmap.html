@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<style>/*LEAFLET_CSS*/</style>
+<style>
+  html, body, #map { height: 100%; margin: 0; font-family: sans-serif; }
+  .panel { position: absolute; left: 8px; right: 8px; z-index: 1000; display: flex; gap: 8px;
+           justify-content: center; }
+  #ranges { top: 8px; left: 56px; }
+  #legend { bottom: 24px; font-size: 13px; }
+  #legend span, button { background: #fff; color: #222; border: 0; border-radius: 16px;
+           padding: 8px 14px; box-shadow: 0 1px 4px #0005; }
+  button.on { background: #526526; color: #fff; }
+  i { display: inline-block; width: 10px; height: 10px; border-radius: 5px; margin-right: 6px; }
+  #empty { position: absolute; top: 45%; left: 32px; right: 32px; z-index: 1000; display: none;
+           background: #fff; border-radius: 12px; padding: 16px; text-align: center; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="ranges" class="panel">
+  <button data-days="1">Today</button><button data-days="7">7 days</button><button data-days="0">All</button>
+</div>
+<div id="legend" class="panel">
+  <span><i style="background:#e31a1c"></i>Walking</span><span><i style="background:#1f4fd8"></i>Vehicle</span>
+</div>
+<div id="empty">No route recorded yet. Start GPS tracking and go for a walk.</div>
+<script>/*LEAFLET_JS*/</script>
+<script>/*HEAT_JS*/</script>
+<script>
+var data = /*DATA*/{"today":0,"points":[]};
+// points are [time in ms, latitude, longitude, 1 for vehicle]
+var map = L.map('map', { zoomControl: true }).setView([22.4625, 91.9710], 14);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+var layers = [];
+
+// Colour depends on the number of visits, not on the zoom: one visit is light, three are darkest
+function scale() {
+  var metersPerPixel = 156543 * Math.cos(map.getCenter().lat * Math.PI / 180) / Math.pow(2, map.getZoom());
+  // the layer adds up the points (one every 8 m) in cells of 9 pixels
+  var options = { max: 3 * Math.max(1, 9 * metersPerPixel / 8), maxZoom: map.getZoom() };
+  layers.forEach(function (l) { l.setOptions(options); });
+}
+map.on('zoomend', scale);
+
+// fills the space between neighbouring points, so that a route is a line rather than dots
+function dense(points, vehicle) {
+  var out = [], last = null;
+  points.forEach(function (p) {
+    if (p[3] !== vehicle) { last = null; return; }
+    if (last && p[0] - last[0] < 60000) {
+      var meters = map.distance([last[1], last[2]], [p[1], p[2]]);
+      var steps = meters < 500 ? Math.floor(meters / 8) : 0;
+      for (var i = 1; i < steps; i++) {
+        out.push([last[1] + (p[1] - last[1]) * i / steps, last[2] + (p[2] - last[2]) * i / steps, 1]);
+      }
+    }
+    out.push([p[1], p[2], 1]);
+    last = p;
+  });
+  return out;
+}
+
+function show(days) {
+  var from = 0;
+  if (days) {
+    var date = new Date(data.today);
+    date.setDate(date.getDate() - (days - 1));
+    from = date.getTime();
+  }
+  var points = data.points.filter(function (p) { return p[0] >= from; });
+  layers.forEach(function (l) { map.removeLayer(l); });
+  layers = [
+    { vehicle: 0, gradient: { 0.3: '#fdae61', 0.6: '#f46d43', 1: '#b10026' } },
+    { vehicle: 1, gradient: { 0.3: '#74add1', 0.6: '#1f78d8', 1: '#0a1f8f' } }
+  ].map(function (kind) {
+    // one visit is clearly visible, repeated visits get darker
+    return L.heatLayer(dense(points, kind.vehicle), {
+      radius: 9, blur: 7, minOpacity: 0.45, gradient: kind.gradient
+    }).addTo(map);
+  });
+  document.getElementById('empty').style.display = points.length ? 'none' : 'block';
+  if (points.length) {
+    map.fitBounds(points.map(function (p) { return [p[1], p[2]]; }), { padding: [32, 32], maxZoom: 17 });
+  }
+  if (points.length) scale();
+  document.querySelectorAll('button').forEach(function (b) {
+    b.className = Number(b.dataset.days) === days ? 'on' : '';
+  });
+}
+
+document.querySelectorAll('button').forEach(function (b) {
+  b.onclick = function () { show(Number(b.dataset.days)); };
+});
+show(7);
+</script>
+</body>
+</html>

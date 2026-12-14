@@ -4,6 +4,7 @@
 - Vehicle detection from GPS speed and steps; vehicle bumps are taken out of the step count
 - Learns your stride from 200 m stretches with a good signal
 - Profile (height, weight, age, sex) and calorie estimate, redesigned home screen
+- Heatmap of walking and vehicle routes on OpenStreetMap (Leaflet 1.9.4 and leaflet.heat 0.2.0 in assets)
 - New app id `de.j4velin.pedometer.gps`, installs next to the original
 
 ## Build the APK without a computer setup

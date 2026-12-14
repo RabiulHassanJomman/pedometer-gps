@@ -35,6 +35,8 @@ class GpsService : Service(), LocationListener, SensorEventListener {
 
     private val app get() = PedometerApp.get(this)
     private lateinit var store: MotionStore
+    private val track by lazy { TrackStore(this) }
+    private var lastPoint: Location? = null
     private var engine: MotionEngine? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -70,14 +72,26 @@ class GpsService : Service(), LocationListener, SensorEventListener {
     override fun onLocationChanged(location: Location) {
         val engine = engine ?: return
         if (!location.hasAccuracy()) return
-        apply(
-            engine.onFix(
-                Fix(
-                    location.elapsedRealtimeNanos / 1_000_000, location.latitude,
-                    location.longitude, location.accuracy
-                )
+        val delta = engine.onFix(
+            Fix(
+                location.elapsedRealtimeNanos / 1_000_000, location.latitude,
+                location.longitude, location.accuracy
             )
         )
+        record(location, engine.mode, delta)
+        apply(delta)
+    }
+
+    /** Saves the route for the heatmap: a point for every few meters of real movement */
+    private fun record(location: Location, mode: Mode, delta: Delta) {
+        // a negative distance means the last moments were the other kind of movement
+        if (delta.walk < 0) track.setMode(location.time - CORRECTION, Mode.VEHICLE)
+        if (delta.vehicle < 0) track.setMode(location.time - CORRECTION, Mode.WALKING)
+        if (location.accuracy > 25f) return
+        val last = lastPoint
+        if (last != null && last.distanceTo(location) < maxOf(8f, location.accuracy / 2)) return
+        track.add(location.time, location.latitude, location.longitude, mode)
+        lastPoint = location
     }
 
     override fun onSensorChanged(event: SensorEvent) {
@@ -125,6 +139,8 @@ class GpsService : Service(), LocationListener, SensorEventListener {
         getSystemService(LocationManager::class.java).removeUpdates(this)
         getSystemService(SensorManager::class.java).unregisterListener(this)
         engine = null
+        lastPoint = null
+        track.close()
         state.value = TrackingState()
         super.onDestroy()
     }
@@ -133,6 +149,7 @@ class GpsService : Service(), LocationListener, SensorEventListener {
         private const val CHANNEL = "gps"
         private const val NOTIFICATION_ID = 2
         private const val ACTION_STOP = "stop"
+        private const val CORRECTION = 30_000L
         val state = MutableStateFlow(TrackingState())
 
         fun hasPermission(context: Context) = ContextCompat.checkSelfPermission(
