@@ -8,6 +8,7 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.hardware.Sensor
@@ -26,6 +27,7 @@ import androidx.core.content.ContextCompat
 import de.j4velin.pedometer.PedometerApp
 import de.j4velin.pedometer.R
 import de.j4velin.pedometer.ui.MainActivity
+import java.util.Locale
 import kotlinx.coroutines.flow.MutableStateFlow
 
 data class TrackingState(val running: Boolean = false, val mode: Mode = Mode.WALKING, val updates: Long = 0)
@@ -40,6 +42,10 @@ class GpsService : Service(), LocationListener, SensorEventListener {
     private var lastPointSteps: Int? = null
     private var engine: MotionEngine? = null
     private var gate = MovementGate()
+    /** Debug builds only: every fix and what came of it */
+    private val log by lazy {
+        if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) FixLog(noBackupFilesDir) else null
+    }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -77,10 +83,14 @@ class GpsService : Service(), LocationListener, SensorEventListener {
 
     override fun onLocationChanged(location: Location) {
         val engine = engine ?: return
-        if (!location.hasAccuracy() || location.accuracy > 25f) return
+        if (!location.hasAccuracy() || location.accuracy > 25f) {
+            log(location, engine, "skip: inaccurate")
+            return
+        }
         val time = location.elapsedRealtimeNanos / 1_000_000
         val speed = if (location.hasSpeed()) location.speed else null
         if (!gate.moving(time, speed, engine.mode == Mode.VEHICLE)) {
+            log(location, engine, "skip: gate (no recent steps, slow)")
             // show where the phone is once, then leave the marker alone until it really moves
             if (here == null) {
                 here = location
@@ -96,8 +106,26 @@ class GpsService : Service(), LocationListener, SensorEventListener {
             )
         )
         here = location
+        log(
+            location, engine,
+            if (engine.still) "skip: engine (drift)"
+            else if (delta == Delta()) "pass, nothing added"
+            else String.format(Locale.US, "pass, walk %+.1f m, vehicle %+.1f m, steps out %d", delta.walk, delta.vehicle, delta.discard)
+        )
         record(location, engine.mode, delta)
         apply(delta)
+    }
+
+    private fun log(location: Location, engine: MotionEngine, verdict: String) {
+        val log = log ?: return
+        val speed = if (location.hasSpeed()) String.format(Locale.US, "%.2f", location.speed) else "-"
+        log.add(
+            location.time, String.format(
+                Locale.US, "%.6f,%.6f acc %.0f m, speed %s m/s, steps %s, %s | %s", location.latitude,
+                location.longitude, location.accuracy, speed, engine.steps ?: "-",
+                engine.mode.name.lowercase(), verdict
+            )
+        )
     }
 
     /** Saves the route for the heatmap: a point for every few meters of real movement */
