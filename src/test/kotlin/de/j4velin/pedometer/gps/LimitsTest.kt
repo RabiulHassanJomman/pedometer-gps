@@ -62,7 +62,7 @@ class LimitsTest {
             for (t in 0..300 step 2) {
                 engine.onSteps(t * 1000L, 1000)
                 lat += 3.2 / 111195.0
-                engine.onFix(Fix(t * 1000L, lat, 91.97, 8f))
+                engine.onFix(Fix(t * 1000L, lat, 91.97, 8f, 1.6f))
             }
             return engine.mode
         }

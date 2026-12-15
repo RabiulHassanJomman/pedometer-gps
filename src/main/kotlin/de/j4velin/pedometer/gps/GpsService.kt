@@ -92,8 +92,7 @@ class GpsService : Service(), LocationListener, SensorEventListener {
         engine.limits = store.limits
         val delta = engine.onFix(
             Fix(
-                time, location.latitude,
-                location.longitude, location.accuracy
+                time, location.latitude, location.longitude, location.accuracy, speed
             )
         )
         here = location
@@ -107,6 +106,8 @@ class GpsService : Service(), LocationListener, SensorEventListener {
         if (delta.walk < 0) track.setMode(location.time - CORRECTION, Mode.VEHICLE)
         if (delta.vehicle < 0) track.setMode(location.time - CORRECTION, Mode.WALKING)
         if (location.accuracy > 25f) return
+        // standing still while the GPS wanders: no route to draw
+        if (engine?.still == true) return
         val last = lastPoint
         if (last != null && last.distanceTo(location) < maxOf(8f, location.accuracy / 2)) return
         // on foot without a single step: the GPS drifting while the phone lies still

@@ -21,6 +21,9 @@
           flex-direction: column; overflow: hidden; }
   #zoom button { height: 52px; font-size: 28px; line-height: 1; }
   #zoom button + button { border-top: 1px solid #ddd; }
+  i.walk { background: linear-gradient(90deg, #fdb44b, #f4532b, #99000d); width: 36px; }
+  i.ride { background: linear-gradient(90deg, #7fcdee, #1f78d8, #0b1f7a); width: 36px; }
+  #legend small { display: block; color: #666; font-size: 12px; line-height: 18px; }
   #locate.on { color: #1f4fd8; }
   #note { top: 76px; left: 48px; right: 48px; border-radius: 12px; padding: 8px 12px;
           font-size: 13px; text-align: center; display: none; }
@@ -33,7 +36,8 @@
 </div>
 <div id="note" class="card"></div>
 <div id="legend" class="card">
-  <div><i style="background:#e31a1c"></i>Walking</div><div><i style="background:#1f4fd8"></i>Vehicle</div>
+  <div><i class="walk"></i>Walking</div><div><i class="ride"></i>Vehicle</div>
+  <small>light: once &middot; dark: often</small>
 </div>
 <div id="zoom" class="card">
   <button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">&minus;</button>
@@ -48,7 +52,12 @@ var map = L.map('map', { zoomControl: false }).setView([23.76, 90.43], 13);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
 }).addTo(map);
-var lines = L.layerGroup().addTo(map), dot = null, days = 7, follow = false, fitted = false;
+// the dot of where you are gets its own pane, so the routes redrawn on every update stay under it
+map.createPane('here').style.zIndex = 650;
+// all white edges go under all coloured lines, so a later trip's edge never cuts across an earlier line
+var edges = L.layerGroup().addTo(map), lines = L.layerGroup().addTo(map);
+var dot = null, days = 7, follow = false, fitted = false;
+var SNAP = 15; // metres: a point this close to an earlier one of the same kind reuses its place
 
 /** The points of the chosen range, cut where the kind of movement changes or the recording paused */
 function routes() {
@@ -61,38 +70,121 @@ function routes() {
     date.setDate(date.getDate() - (days - 1));
     from = date.getTime();
   }
-  var out = [], route = null, last = null;
+  var out = [], route = null, last = null, seen = {};
   data.points.forEach(function (p) {
     if (p[0] < from || p[0] > to) return;
     var joined = last && p[0] - last[0] < 60000 && map.distance([last[1], last[2]], [p[1], p[2]]) < 500;
+    var at = snap(seen, p);
     if (!joined || p[3] !== last[3]) {
-      route = { vehicle: p[3], path: joined ? [[last[1], last[2]]] : [] };
+      route = { vehicle: p[3], path: joined ? [route.path[route.path.length - 1]] : [] };
       out.push(route);
     }
-    route.path.push([p[1], p[2]]);
+    var end = route.path[route.path.length - 1];
+    if (!end || end[0] !== at[0] || end[1] !== at[1]) route.path.push(at);
     last = p;
   });
-  return out;
+  return out.filter(function (r) { return r.path.length > 1 || !out[1]; });
+}
+
+/**
+ * The place to draw point p at: an earlier point of the same kind within SNAP metres, if there is one,
+ * so trips along the same road share one line instead of drawing GPS noise as parallel lines
+ */
+function snap(seen, p) {
+  var cell = SNAP / 111320, x = Math.floor(p[2] / cell), y = Math.floor(p[1] / cell);
+  var best = null, bestDistance = SNAP;
+  for (var dx = -1; dx <= 1; dx++) {
+    for (var dy = -1; dy <= 1; dy++) {
+      (seen[p[3] + ':' + (x + dx) + ':' + (y + dy)] || []).forEach(function (q) {
+        var d = map.distance(q, [p[1], p[2]]);
+        if (d < bestDistance) { best = q; bestDistance = d; }
+      });
+    }
+  }
+  if (best) return best;
+  var here = [p[1], p[2]], key = p[3] + ':' + x + ':' + y;
+  (seen[key] = seen[key] || []).push(here);
+  return here;
+}
+
+/** Colours by the number of trips over a road: once is light, five times or more is darkest */
+var HEAT = [
+  { walk: '#fdb44b', ride: '#7fcdee', weight: 4 },
+  { walk: '#fc8d3c', ride: '#41a6e0', weight: 5 },
+  { walk: '#f4532b', ride: '#1f78d8', weight: 5 },
+  { walk: '#d7191c', ride: '#1747b5', weight: 6 },
+  { walk: '#99000d', ride: '#0b1f7a', weight: 6 }
+];
+var CELL = 10; // metres: trips that pass through the same cell count as the same road
+
+/**
+ * Counts the trips through every cell of about CELL metres, per kind of movement, and returns
+ * how many trips share a segment of a route (counted at the segment's middle, each trip once)
+ */
+function visits(shown) {
+  var cells = {};
+  function keys(vehicle, a, b) {
+    var size = CELL / 111320, steps = Math.max(1, Math.ceil(map.distance(a, b) / (CELL / 2))), out = [];
+    for (var i = 0; i <= steps; i++) {
+      var lat = a[0] + (b[0] - a[0]) * i / steps, lon = a[1] + (b[1] - a[1]) * i / steps;
+      out.push(vehicle + ':' + Math.floor(lat / size) + ':' + Math.floor(lon / size));
+    }
+    return out;
+  }
+  shown.forEach(function (r, trip) {
+    for (var i = 1; i < r.path.length; i++) {
+      keys(r.vehicle, r.path[i - 1], r.path[i]).forEach(function (k) {
+        (cells[k] = cells[k] || {})[trip] = true;
+      });
+    }
+  });
+  return function (r, a, b) {
+    // the middle of a segment decides, so a crossing road does not colour a whole block
+    var k = keys(r.vehicle, a, b), mid = cells[k[Math.floor(k.length / 2)]];
+    return mid ? Object.keys(mid).length : 1;
+  };
 }
 
 function draw() {
+  edges.clearLayers();
   lines.clearLayers();
   var all = [], shown = routes();
   shown.forEach(function (r) {
+    all = all.concat(r.path);
     // the line reaches to where you are now, not only to the last saved point
-    var path = r.path;
-    all = all.concat(path);
-    if (data.here && !data.walk && r === shown[shown.length - 1] && map.distance(path[path.length - 1], data.here) < 100) {
-      path = path.concat([data.here]);
+    if (data.here && !data.walk && r === shown[shown.length - 1] &&
+        map.distance(r.path[r.path.length - 1], data.here) < 100) {
+      r.path = r.path.concat([data.here]);
     }
-    // a white edge keeps the line readable on the busy map
-    L.polyline(path, { color: '#fff', weight: 9, opacity: 0.9 }).addTo(lines);
-    L.polyline(path, { color: r.vehicle ? '#1f4fd8' : '#e31a1c', weight: 5, opacity: 1 }).addTo(lines);
+  });
+  var heat = visits(shown), byLevel = [[], [], [], [], []];
+  shown.forEach(function (r) {
+    // a run of segments of the same level is one line
+    var run = null;
+    for (var i = 1; i < r.path.length; i++) {
+      var level = Math.min(HEAT.length, heat(r, r.path[i - 1], r.path[i])) - 1;
+      if (!run || run.level !== level) {
+        run = { level: level, vehicle: r.vehicle, path: [r.path[i - 1]] };
+        byLevel[level].push(run);
+      }
+      run.path.push(r.path[i]);
+    }
+  });
+  // busier roads are drawn last, so they stay on top where routes cross
+  byLevel.forEach(function (runs, level) {
+    runs.forEach(function (run) {
+      // a white edge keeps the line readable on the busy map
+      L.polyline(run.path, { color: '#fff', weight: HEAT[level].weight + 4, opacity: 0.9, lineJoin: 'round' }).addTo(edges);
+      L.polyline(run.path, {
+        color: run.vehicle ? HEAT[level].ride : HEAT[level].walk, weight: HEAT[level].weight,
+        opacity: 1, lineJoin: 'round'
+      }).addTo(lines);
+    });
   });
   if (data.here && !data.walk) {
     if (!dot) {
       dot = L.circleMarker(data.here, {
-        radius: 8, color: '#fff', weight: 3, fillColor: '#1f4fd8', fillOpacity: 1
+        pane: 'here', radius: 9, color: '#fff', weight: 3, fillColor: '#1f4fd8', fillOpacity: 1
       }).addTo(map);
     }
     dot.setLatLng(data.here);

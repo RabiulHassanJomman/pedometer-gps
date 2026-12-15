@@ -22,6 +22,12 @@
 - Walking speed counts only the time spent moving, and leaves out the start of vehicle rides
 - GPS drift while the phone lies still is no walk: walks must get somewhere for at least half
   their distance, and route points without a step since the last one are not saved on foot
+- Without steps, GPS movement counts (as a ride) only when the GPS measures a speed of at least
+  0.8 m/s twice in a row, so drift no longer adds vehicle distance or starts a ride; a few steps
+  now and then (shifting on a chair) are no walk
+- The map shows routes as heat lines: the more trips over a road, the darker its colour (amber to
+  dark red on foot, sky blue to navy by vehicle); trips along the same road share one line, and
+  the dot of where you are stays above the routes
 - The map shows only walks, rides and the last 5 minutes: drift and deleted sessions leave it
 - Calories include digestion; GPS tracking that was on resumes after an update or a reboot
 - New app id `de.j4velin.pedometer.gps`, installs next to the original
